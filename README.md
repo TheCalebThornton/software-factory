@@ -1,10 +1,15 @@
 # Software Factory
 
-A general template for a Grok Bot + Grok Build software factory. Clone or fork this repository once to create your **factory home**. You can run a separate factory for each project from that home, on a work laptop or a personal computer. Run the setup skill, review the factory it proposes, and you get bots for that project.
+A general template for a Grok Bot + Grok Build software factory. Your own fork or copy of this repository is your **factory home**. You can run a separate factory for each project from that home, on a work laptop or a personal computer. Run the setup skill, review the factory it proposes, and you get bots for that project.
+
+## How to use this repo
+
+- **To actually use it:** fork this repository, or make your own copy, and commit your project folders there. This gives your project data version history, keeps it in sync between machines, and lets you roll back. A fork of a public repository must stay public. If your project details are private, use GitHub's **Use this template** to create a private copy instead.
+- **To try it out:** clone this repository and run the setup skill. Project folders stay local and uncommitted here.
 
 ## How it works
 
-Each project gets a local folder, `projects/<project-slug>/`, in the factory home. A project can span many repositories, and several projects can share repositories. Project configuration is git-ignored and stays out of product repositories. Each bot's description contains its complete role definition.
+Each project gets a folder, `projects/<project-slug>/`, in the factory home. A project can span many repositories, and several projects can share repositories. Project folders are committed in your own copy of the factory, never in the template repository, and never in product repositories. Each bot's description contains its complete role definition.
 
 The factory is a line of stations. Each one checks its own output, and any station can stop the line.
 
@@ -55,7 +60,7 @@ What the Lead may do on the board is set per project:
 The `factory-setup` skill follows the standard Agent Skills layout (`skills/<name>/SKILL.md`), so any tool that reads that format can install it.
 
 **Grok Bot**
-1. Clone or fork this repo once onto the machine your bot works from. This is your factory home.
+1. Fork this repository, or use **Use this template** to make a private copy, once per GitHub profile, and clone your copy onto the machine your bot works from. This is your factory home. See [Getting started](#getting-started).
 2. Ask any bot to save `skills/factory-setup/SKILL.md` as a skill. Every one of your bots can use it after that.
 3. Ask a bot to run the `factory-setup` skill.
 
@@ -67,7 +72,7 @@ Install it with the open `skills` CLI (requires Node.js):
 npx skills add TheCalebThornton/software-factory --skill factory-setup
 ```
 
-Add `-g` to install it for all your projects, or `--agent <name>` to target one agent. Use your own fork's `owner/repo` if you copied the template. This installs only the skill's folder. The skill reads the role templates and playbooks from the full repo, so if they're missing it asks for your factory home or offers to clone one.
+Add `-g` to install it for all your projects, or `--agent <name>` to target one agent. Use your own copy's `owner/repo` if you forked or copied the template. This installs only the skill's folder. The skill reads the role templates and playbooks from the full repo, so if they're missing it asks for your factory home or offers to clone one.
 
 **Manual install**
 
@@ -75,8 +80,17 @@ Copy the `skills/factory-setup/` folder into your agent's skills folder, such as
 
 ## Getting started
 
-1. Clone or fork this repository once onto the machine you'll work from, or reuse your existing factory home.
-2. Point your Grok Bot at the project workspace and run the `factory-setup` skill. Run it again in the same factory home for each additional project.
+1. Create your own copy of this repository once, or reuse your existing factory home:
+   - **Fork** it on GitHub if your project details can be public. A fork of a public repository must stay public.
+   - **Use this template** on GitHub to create a private repository if your project details are private. Alternatively, create an empty private repository, clone this template, and push that clone to your new repository.
+   - Clone just this template only if you want to try it out.
+2. If you made your own copy, clone it onto the machine you'll work from and add the template as an upstream remote:
+
+   ```bash
+   git remote add upstream https://github.com/TheCalebThornton/software-factory.git
+   ```
+
+3. Point your Grok Bot at the project workspace and run the `factory-setup` skill. Run it again in the same factory home for each additional project.
 
 The skill:
 1. Finds your factory home, its templates, and its playbooks.
@@ -84,7 +98,7 @@ The skill:
 3. Presents one proposal for the whole factory, with evidence: the project name and folder, the repositories the project spans, tracker, core team, number of Devs, specialty bots, the Lead's board access, merge policy, and environments. You can add any role you want.
 4. Asks you to confirm or change anything at once, including which repositories belong to the project. It asks only about details it couldn't infer, such as the tracker key or UAT URL.
 5. After you confirm, creates `projects/<project-slug>/project.md` and `projects/<project-slug>/preferences.md`, then creates the bots with self-contained descriptions.
-6. Offers an optional backup of the project folder to a private repository or cloud drive.
+6. In your own copy, checks the project folder for secrets, removes the ignore rule for project folders from that copy's `.gitignore`, and commits the project. It asks before pushing unless you already told it to push. If you're using the template repository itself, it offers to help create your own copy instead.
 
 Auto-merge is off by default. The maintainer can opt in and customize the [merge policy](playbooks/merge-policy.md). Role templates are offered for review: ask to see or tweak any of them, and the skill shows a draft scope for any role without a template. Nothing is created until you confirm the proposal. The skill records secret names and storage locations, never secret values.
 
@@ -129,7 +143,7 @@ Auto-merge is off by default. The maintainer can opt in and customize the [merge
         preferences.md
         project.md
 
-After confirmation, setup creates the git-ignored folder `projects/<project-slug>/` with `project.md`, containing the project's repositories, trackers, merge policy, and team roster, and `preferences.md`, containing conventions, test commands, and any role customizations. For another tracker, it also stores a filled copy of `playbooks/trackers/other.md` in that folder. You can add shared skills for specific roles under `skills/`.
+After confirmation, setup creates the folder `projects/<project-slug>/` with `project.md`, containing the project's repositories, trackers, merge policy, and team roster, and `preferences.md`, containing conventions, test commands, and any role customizations. Commit this folder in your own copy, never in the template repository. For another tracker, it also stores a filled copy of `playbooks/trackers/other.md` in that folder. You can add shared skills for specific roles under `skills/`.
 
 ## Playbooks
 
@@ -167,11 +181,23 @@ Every handoff uses the same sections, in the same order. See [handoffs](playbook
 - Every pull request carries proof.
 - Merges follow the **Merge policy** in the project's `project.md`. Standard changes need the person's approval; Low-risk changes are auto-merged only if the maintainer opted in. Never auto-merge if CI is failing or the Lead is unsure.
 - Production deploys need human approval unless the project says otherwise.
+- Commit project folders only to your own copy of the factory, never to the template repository or a product repository.
 - Secrets, connector logins, and bot memory are never committed.
 
-## Updating and backups
+## Syncing and backups
 
-- Run `git pull` in your factory home to update the shared templates and playbooks. Project folders under `projects/` are git-ignored, so pulling doesn't change them.
+- In your own copy, get template updates with the `upstream` remote. If you haven't added it yet, run the first command once:
+
+  ```bash
+  git remote add upstream https://github.com/TheCalebThornton/software-factory.git
+  git fetch upstream && git merge upstream/main
+  ```
+
+  A copy created with **Use this template** starts with separate history. For the first merge into such a copy, use `git merge upstream/main --allow-unrelated-histories`. After resolving any conflicts, push the update to your own copy.
+
+- Template updates never touch your project folders under `projects/`, because the template ships nothing there except `projects/_template/`. If a future template update changes `.gitignore`, keep your copy's choice to track project folders.
+- The template keeps `projects/*` in its `.gitignore` so a project can't be committed to the template by accident.
+- To sync between machines, push to and pull from your own copy.
 - Existing bots' descriptions don't update automatically. Run the `factory-setup` skill's **Refresh bot descriptions from templates** section; it shows the changes, keeps each project's customizations, and updates bots after you approve.
-- Project folders aren't in version control. Back them up to a private repository or cloud drive if you need a copy. Backup is optional.
-- If you move your factory home, refresh the bot descriptions and project files so their absolute paths point to the new location.
+- Your own copy, once pushed, is the backup for your project folders. Use a private copy if the details are private.
+- If you move your factory home or clone it onto another machine at a different path, refresh the bot descriptions and project files so their absolute paths point to the new location.

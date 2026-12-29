@@ -1,6 +1,6 @@
 # {{project_name}} preferences
 
-Project-specific preferences and conventions only. Role definitions live in each bot's own description. Never record secrets.
+Project-specific preferences and conventions only. Role definitions live in each bot's own description. Commit it in your own copy of the factory, never in the template repository. Never record secrets.
 
 ## Coding conventions
 - **Code style and formatting:**

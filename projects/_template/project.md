@@ -1,6 +1,6 @@
 # {{project_name}}
 
-This file holds project facts. Role definitions live in each bot's own description.
+This file holds project facts. Commit it in your own copy of the factory, never in the template repository. Role definitions live in each bot's own description.
 
 - **Name:** {{project_name}}
 - **Description:**
