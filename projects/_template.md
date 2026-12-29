@@ -5,11 +5,17 @@
 - **Users:**
 - **Repository:** {{repo}}
 - **Base branch:** {{base_branch}}
-- **Tracker:** {{tracker}} (Linear, Jira, Notion, or other; for Notion, include the database URL)
-- **Tracker key:** {{tracker_key}}
+- **Tracker:** {{tracker}} (Linear, Jira, Notion, GitHub Issues, or other; for Notion, include the database URL)
+- **Tracker key:** {{tracker_key}} (for GitHub Issues, `owner/repo`)
 - **Tracker playbook:**
+- **Second tracker (optional):** (none, or the second tracker, its key or repository, and its tracker playbook; state which work each tracker holds)
 - **Tracker overrides:** (status or label mappings that differ from the tracker playbook, or none)
 - **Lead board access:** {{lead_board_access}} (create and assign after approval, or read only)
+
+## Playbooks
+
+- **Every project:** `playbooks/handoffs.md`, `playbooks/proof.md`, and `playbooks/merge-policy.md`.
+- **Tracker-specific:** bots read only the tracker playbooks listed above, and no other files in `playbooks/trackers/`.
 
 ## Environments and pipeline
 
