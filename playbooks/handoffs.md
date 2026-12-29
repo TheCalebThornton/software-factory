@@ -79,4 +79,4 @@ History: What failed or disagreed in each round, and what was tried
 Needed decision: The question and the options, if known
 ```
 
-Only the Lead talks to the person. The Lead settles the issue or brings it to the person, then sends the decision to the affected bots.
+Only the Lead talks to the person. The one exception is the Architect: the person can consult and talk to the Architect directly about big cross-system features, but tickets and assignments still go through the Lead. The Lead settles the issue or brings it to the person, then sends the decision to the affected bots.

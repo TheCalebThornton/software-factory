@@ -9,7 +9,7 @@ Each project gets a local folder, `projects/<project-slug>/`, in the factory hom
 The factory is a line of stations. Each one checks its own output, and any station can stop the line.
 
 1. **Intake** – Work enters as tickets in the project's tracker (Linear, Jira, Notion, GitHub Issues, or another). Routines fire on tracker events (ticket created, status changed) instead of timers, so the factory never pays for idle checks.
-2. **Plan** – The **Lead** is the only bot the human talks to. It turns ideas into a proposed plan of tickets and owners, and never writes code itself.
+2. **Plan** – The **Lead** is the only bot the human talks to, except that the human can consult the **Architect** directly for design discussions; tickets and assignments still go through the Lead. It turns ideas into a proposed plan of tickets and owners, and never writes code itself.
 3. **Build** – The **Dev** bot, plus any specialty bots, launch Grok Build cloud agents, one VM per ticket, with a detailed prompt and the proof they expect back.
 4. **Verify** – The **QA** bot, which never saw the code being written, does Dev QA on the pull request: it checks the attached proof, runs tests, reviews CI results, and tries to break the preview or local build. If the project has an **End User Testing** bot, that bot then tests real user workflows after the change deploys to UAT or staging. Both bots use the environments recorded for each repository in the project's `project.md`. The Lead names the required reviewers for each ticket. The Dev waits for all of them, addresses every comment on the same pull request, and asks for re-review, repeating until all required reviews pass. A loop stuck on the same issue for three rounds goes to the Lead.
 5. **Release** – After verification passes, including End User Testing if the project has that bot, the human approves release to production. For merging, the Lead classifies each pull request as Low risk or Standard using the project's merge policy. By default, a person approves every merge. If the maintainer opts in, Low-risk changes can be auto-merged as `project.md` defines; see [the merge policy](playbooks/merge-policy.md). Standard changes need the person's approval.
@@ -162,7 +162,7 @@ Every handoff uses the same sections, in the same order. See [handoffs](playbook
 ## Rules
 
 - One bot, one job, with written limits on what it won't do.
-- Only the Lead talks to the human.
+- Only the Lead talks to the human. The one exception is the Architect: the human can consult and talk to the Architect directly about big cross-system features, but tickets and assignments still go through the Lead.
 - The bot that writes the code never reviews it.
 - Every pull request carries proof.
 - Merges follow the **Merge policy** in the project's `project.md`. Standard changes need the person's approval; Low-risk changes are auto-merged only if the maintainer opted in. Never auto-merge if CI is failing or the Lead is unsure.
