@@ -1,6 +1,6 @@
 # Proof
 
-Every pull request and deliverable carries proof. The Lead specifies the expected proof in the handoff. Use the test commands, environments, and CI workflows recorded in the project file.
+Every pull request and deliverable carries proof. The Lead specifies the expected proof in the handoff. Use the test commands recorded in `projects/<project-slug>/preferences.md` and the environments and CI workflows recorded in `projects/<project-slug>/project.md`.
 
 ## By kind of work
 

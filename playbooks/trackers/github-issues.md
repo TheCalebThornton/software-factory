@@ -60,7 +60,7 @@ The form's dropdown records the type in the issue body; still set the matching l
 | Standard change | `risk-standard` |
 | Owner bot | `owner:<bot-name>`, unless a board field is used |
 
-Use existing equivalent labels if the repository already has them, and record the mapping in the project file. When the owner or risk tier changes, replace the old label. The Lead records the risk tier and its reason on the issue and pull request. Follow the **Merge policy** in the project file; a label alone doesn't make a change Low risk.
+Use existing equivalent labels if the repository already has them, and record the mapping in `projects/<project-slug>/project.md`. When the owner or risk tier changes, replace the old label. The Lead records the risk tier and its reason on the issue and pull request. Follow the **Merge policy** in `projects/<project-slug>/project.md`; a label alone doesn't make a change Low risk.
 
 ## Statuses and triggers
 A GitHub Project board is optional. If there is one, map its **Status** field to the factory stations. Without one, use the issue state and the fallback labels below.

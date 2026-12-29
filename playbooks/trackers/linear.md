@@ -2,7 +2,7 @@
 
 ## Connector and keys
 - Check that the Linear connector exists and can read the team's issues. If it's missing or lacks access, tell the person through the Lead, or during setup directly.
-- Use the team key recorded in the project file, for example `ABC`. Issues use `ABC-123`. Work only in that team and, if one is recorded, the relevant Linear project.
+- Use the team key recorded in `projects/<project-slug>/project.md`, for example `ABC`. Issues use `ABC-123`. Work only in that team and, if one is recorded, the relevant Linear project.
 
 ## Access
 - **Create and assign** – after the person approves the plan, the Lead creates and assigns issues.
@@ -39,7 +39,7 @@ Routines trigger on issue creation or status changes. If a status change isn't a
 | Low-risk change | `risk-low` |
 | Standard change | `risk-standard` |
 
-Use existing equivalent labels or issue types if the team already has them, and record the mapping in the project file. The Lead records the risk tier and its reason on the ticket and pull request. Follow the **Merge policy** in the project file; a label alone doesn't make a change Low risk.
+Use existing equivalent labels or issue types if the team already has them, and record the mapping in `projects/<project-slug>/project.md`. The Lead records the risk tier and its reason on the ticket and pull request. Follow the **Merge policy** in `projects/<project-slug>/project.md`; a label alone doesn't make a change Low risk.
 
 ## Linking pull requests
 - Put the issue ID in the branch name, commits, and pull request title or description, and add the issue link to the pull request. Add the pull request link to the issue when writes are allowed.

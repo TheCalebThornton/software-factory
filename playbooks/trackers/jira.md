@@ -2,7 +2,7 @@
 
 ## Connector and keys
 - Check that the Jira connector exists and can read the project's issues. If it's missing or lacks access, tell the person through the Lead, or during setup directly.
-- Record the Jira project key from the project file, for example `ABC`. Issues use `ABC-123`. Work only in that project.
+- Record the Jira project key from `projects/<project-slug>/project.md`, for example `ABC`. Issues use `ABC-123`. Work only in that project.
 
 ## Access
 - **Create and assign** – after the person approves the plan, the Lead creates and assigns issues.
@@ -39,7 +39,7 @@ Routines trigger on issue creation or status changes. If a transition isn't avai
 | Low-risk change | `risk-low` |
 | Standard change | `risk-standard` |
 
-Use existing equivalent labels or issue types if the team already has them, and record the mapping in the project file. The Lead records the risk tier and its reason on the ticket and pull request. Follow the **Merge policy** in the project file; a label alone doesn't make a change Low risk.
+Use existing equivalent labels or issue types if the team already has them, and record the mapping in `projects/<project-slug>/project.md`. The Lead records the risk tier and its reason on the ticket and pull request. Follow the **Merge policy** in `projects/<project-slug>/project.md`; a label alone doesn't make a change Low risk.
 
 Jira labels can't contain spaces. Use the Bug issue type instead of, or in addition to, the `bug` label.
 

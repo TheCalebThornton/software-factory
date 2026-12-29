@@ -1,0 +1,3 @@
+# Project configuration is local to the factory home and isn't committed
+projects/*
+!projects/_template/

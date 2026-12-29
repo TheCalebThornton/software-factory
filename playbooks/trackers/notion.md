@@ -3,7 +3,7 @@
 ## Connector and database
 - Check that the Notion connector exists and that the database used as the board is shared with it. Confirm by reading the database's properties and a page from it.
 - If the connector is missing or can't see the database, tell the person through the Lead, or during setup directly. The person connects Notion or shares the database with the connection.
-- Record the database name, URL, and ID or link in the project file. Notion databases don't have team keys by default. Use an existing Notion unique ID property, or use the page URL as the ticket link and record a project prefix if one is needed.
+- Record the database name, URL, and ID or link in `projects/<project-slug>/project.md`. Notion databases don't have team keys by default. Use an existing Notion unique ID property, or use the page URL as the ticket link and record a project prefix if one is needed.
 - Work only in the recorded database. Map any existing properties with different names rather than renaming them.
 
 ## Access
@@ -29,7 +29,7 @@
 | Required reviewers | Multi-select | QA and any specialty reviewers |
 | PR link | URL | Pull request URL |
 
-Use existing equivalent properties or options if the database already has them, and record the mapping in the project file. The Lead records the reason for the risk tier on the page and pull request. Follow the **Merge policy** in the project file; a risk value alone doesn't make a change Low risk.
+Use existing equivalent properties or options if the database already has them, and record the mapping in `projects/<project-slug>/project.md`. The Lead records the reason for the risk tier on the page and pull request. Follow the **Merge policy** in `projects/<project-slug>/project.md`; a risk value alone doesn't make a change Low risk.
 
 ## Statuses and triggers
 

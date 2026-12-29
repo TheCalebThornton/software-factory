@@ -1,6 +1,6 @@
 # Other tracker: <tracker name>
 
-Copy this file to `playbooks/trackers/<tracker-name>.md` and fill it in during setup. Leave this original template unchanged. Record only connector names, never credentials.
+Copy this file to `projects/<project-slug>/tracker-<tracker-name>.md` and fill it in during setup. Leave this original template unchanged. Record only connector names, never credentials.
 
 ## Connector and keys
 - **Tracker name:**
@@ -48,7 +48,7 @@ Copy this file to `playbooks/trackers/<tracker-name>.md` and fill it in during s
 | Low-risk change | |
 | Standard change | |
 
-The Lead records the risk tier and its reason on the ticket and pull request. Follow the **Merge policy** in the project file.
+The Lead records the risk tier and its reason on the ticket and pull request. Follow the **Merge policy** in `projects/<project-slug>/project.md`.
 
 ## Linking pull requests
 - **Where to put the ticket ID in branches, commits, or pull requests:**
@@ -57,4 +57,4 @@ The Lead records the risk tier and its reason on the ticket and pull request. Fo
 
 ## Native Grok Build delegation
 - **Available?** (yes or no; if available, describe how to use it and any admin requirements)
-- If unavailable, bots read the ticket through the connector and launch Grok Build cloud agents themselves. Launch only one agent per ticket. All work needs proof and the review loop in [handoffs](../handoffs.md).
+- If unavailable, bots read the ticket through the connector and launch Grok Build cloud agents themselves. Launch only one agent per ticket. All work needs proof and the review loop in the shared `handoffs.md` playbook.

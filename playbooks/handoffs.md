@@ -6,7 +6,7 @@ Use these formats for every handoff, report, and review. Write "None" when a sec
 
 Send the six sections in this order:
 1. **Ticket** – tracker ID and link.
-2. **Goal and acceptance criteria** – the outcome and testable conditions.
+2. **Goal and acceptance criteria** – the outcome, testable conditions, and the affected repositories if the project spans several.
 3. **Blockers and dependencies** – what must happen first, and who owns it.
 4. **Expected proof** – what to attach; see [proof](proof.md).
 5. **Required reviewers** – always QA, plus the specialty bots whose areas the change touches. Never the author.
@@ -63,13 +63,13 @@ Use Fail if an acceptance criterion isn't met or a blocking finding remains. Low
 4. The Dev reads all review comments and failing checks and has the cloud agent address them on the same pull request. It replies to each comment with what changed or why not.
 5. The Dev asks for re-review and updates the proof. Reviewers check the new commit. Repeat until every required reviewer passes.
 6. The Dev tells the Lead the pull request is ready. For the pre-merge check, the Lead reads the summary and each reviewer's verdict, not the diff. It confirms that every required reviewer reported, the verdicts agree, and every acceptance criterion was checked. It sends any gap back to the right reviewer.
-7. Merge according to the **Merge policy** in the project file. If the project has an End User Testing bot, the Lead sends it the change after deployment to UAT or staging, before production release.
+7. Merge according to the **Merge policy** in `projects/<project-slug>/project.md`. If the project has an End User Testing bot, the Lead sends it the change after deployment to UAT or staging, before production release.
 
 Other bots that deliver work for review follow the same loop within their own roles.
 
 ## Escalation to the Lead
 
-Escalate to the Lead when the same issue fails review three rounds in a row (or the limit set in the project file), when reviewers disagree, or when a blocker stops the work. Don't create a separate pull request to get around a review.
+Escalate to the Lead when the same issue fails review three rounds in a row (or the limit set in `projects/<project-slug>/project.md`), when reviewers disagree, or when a blocker stops the work. Don't create a separate pull request to get around a review.
 
 ```text
 Ticket: ABC-42

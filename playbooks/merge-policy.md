@@ -4,7 +4,7 @@
 
 This playbook defines default merge rules. Each project's maintainer decides what counts as Low risk and whether auto-merge is on. During setup, the maintainer can accept, change, or drop any default below. Auto-merge is **off** unless the maintainer opts in.
 
-The **Merge policy** section of `projects/<project>.md` is the authority for that project. Follow that section, not these defaults.
+The **Merge policy** section of `projects/<project-slug>/project.md` is the authority for that project. Follow that section, not these defaults.
 
 **Safety floor:** never auto-merge a change if CI is failing or if the Lead is unsure. Treat it as Standard and ask the person.
 
@@ -38,12 +38,12 @@ Add the project's own protected paths. These categories apply based on what the 
 
 1. The Lead classifies each pull request and records the tier and the reason on the ticket and the pull request. Include the commit it classified.
 2. Before merging, recheck the project's conditions against the current commit. If the pull request changed, classify it again.
-3. If auto-merge is on for the project and the change meets every Low-risk condition in the project file, the merger named in the project file (by default, the Lead) may merge it. Otherwise, ask the person.
+3. If auto-merge is on for the project and the change meets every Low-risk condition in `projects/<project-slug>/project.md`, the merger named in `projects/<project-slug>/project.md` (by default, the Lead) may merge it. Otherwise, ask the person.
 4. Use the repository's normal merge path and the project's merge method (squash or merge), after the branch is up to date with its target. If updating the branch changes the commit, recheck the conditions before merging.
 
 ## Reporting and control
 
-- By default, the Lead sends the person a summary of every auto-merge, daily or after each merge, as set in the project file. Include each pull request link and the reason it was merged.
-- The person can turn auto-merge off at any time or veto a tier classification. A veto makes the change Standard, pending the person's approval. Record the person's decision in the project file or on the ticket, as appropriate.
+- By default, the Lead sends the person a summary of every auto-merge, daily or after each merge, as set in `projects/<project-slug>/project.md`. Include each pull request link and the reason it was merged.
+- The person can turn auto-merge off at any time or veto a tier classification. A veto makes the change Standard, pending the person's approval. Record the person's decision in `projects/<project-slug>/project.md` or on the ticket, as appropriate.
 - A revert is, by default, a normal Standard change.
 - Production deploys still follow the DevOps rules and require human approval, unless the project says otherwise. If merging would automatically deploy to production, apply those same production approval rules before auto-merging.

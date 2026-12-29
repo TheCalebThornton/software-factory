@@ -1,16 +1,18 @@
 # Software Factory
 
-A general, version-controlled template for a Grok Bot + Grok Build software factory. It isn't tied to any project. Copy it into a new repo, or clone it onto any machine (a work laptop or a personal computer), run the setup skill, review the factory it proposes, and you get a factory specialized for that project.
+A general template for a Grok Bot + Grok Build software factory. Clone or fork this repository once to create your **factory home**. You can run a separate factory for each project from that home, on a work laptop or a personal computer. Run the setup skill, review the factory it proposes, and you get bots for that project.
 
 ## How it works
+
+Each project gets a local folder, `projects/<project-slug>/`, in the factory home. A project can span many repositories, and several projects can share repositories. Project configuration is git-ignored and stays out of product repositories. Each bot's description contains its complete role definition.
 
 The factory is a line of stations. Each one checks its own output, and any station can stop the line.
 
 1. **Intake** – Work enters as tickets in the project's tracker (Linear, Jira, Notion, GitHub Issues, or another). Routines fire on tracker events (ticket created, status changed) instead of timers, so the factory never pays for idle checks.
 2. **Plan** – The **Lead** is the only bot the human talks to. It turns ideas into a proposed plan of tickets and owners, and never writes code itself.
 3. **Build** – The **Dev** bot, plus any specialty bots, launch Grok Build cloud agents, one VM per ticket, with a detailed prompt and the proof they expect back.
-4. **Verify** – The **QA** bot, which never saw the code being written, does Dev QA on the pull request: it checks the attached proof, runs tests, reviews CI results, and tries to break the preview or local build. If the project has an **End User Testing** bot, that bot then tests real user workflows after the change deploys to UAT or staging. Both bots use the environments recorded in the project file. The Lead names the required reviewers for each ticket. The Dev waits for all of them, addresses every comment on the same pull request, and asks for re-review, repeating until all required reviews pass. A loop stuck on the same issue for three rounds goes to the Lead.
-5. **Release** – After verification passes, including End User Testing if the project has that bot, the human approves release to production. For merging, the Lead classifies each pull request as Low risk or Standard using the project's merge policy. By default, a person approves every merge. If the maintainer opts in, Low-risk changes can be auto-merged as the project file defines; see [the merge policy](playbooks/merge-policy.md). Standard changes need the person's approval.
+4. **Verify** – The **QA** bot, which never saw the code being written, does Dev QA on the pull request: it checks the attached proof, runs tests, reviews CI results, and tries to break the preview or local build. If the project has an **End User Testing** bot, that bot then tests real user workflows after the change deploys to UAT or staging. Both bots use the environments recorded for each repository in the project's `project.md`. The Lead names the required reviewers for each ticket. The Dev waits for all of them, addresses every comment on the same pull request, and asks for re-review, repeating until all required reviews pass. A loop stuck on the same issue for three rounds goes to the Lead.
+5. **Release** – After verification passes, including End User Testing if the project has that bot, the human approves release to production. For merging, the Lead classifies each pull request as Low risk or Standard using the project's merge policy. By default, a person approves every merge. If the maintainer opts in, Low-risk changes can be auto-merged as `project.md` defines; see [the merge policy](playbooks/merge-policy.md). Standard changes need the person's approval.
 
 ## The team
 
@@ -22,7 +24,9 @@ The factory is a line of stations. Each one checks its own output, and any stati
 | Dev | Implementing tickets through cloud agents and opening pull requests with proof. |
 | QA | Dev QA on pull requests: testing and reviewing work it didn't write. |
 
-Default templates for both core and specialty bots are in `bots/_core/` and `bots/_specialty/`. A second or additional Dev uses `bots/_core/dev.md`.
+Default templates for both core and specialty bots are in `bots/_core/` and `bots/_specialty/`. A second or additional Dev uses `bots/_core/dev.md`. Each template is a self-contained bot description written in the second person: fill in its placeholders and paste the whole file into the bot's description. Setup records only any customizations in the project's `preferences.md` and applies them to that bot's description.
+
+Bots read the project folder and shared playbooks only when starting a ticket, writing a handoff, and before a merge decision or review verdict. Cloud agents can't see the factory home, so bots include the relevant preferences and environment details in their prompts.
 
 **Specialty bots** – chosen per project during setup. The list is open-ended, and the setup skill suggests roles that fit. For example:
 | If the project... | Suggest |
@@ -51,7 +55,7 @@ What the Lead may do on the board is set per project:
 The `factory-setup` skill follows the standard Agent Skills layout (`skills/<name>/SKILL.md`), so any tool that reads that format can install it.
 
 **Grok Bot**
-1. Clone this repo, or your copy of it, onto the machine your bot works from.
+1. Clone or fork this repo once onto the machine your bot works from. This is your factory home.
 2. Ask any bot to save `skills/factory-setup/SKILL.md` as a skill. Every one of your bots can use it after that.
 3. Ask a bot to run the `factory-setup` skill.
 
@@ -63,7 +67,7 @@ Install it with the open `skills` CLI (requires Node.js):
 npx skills add TheCalebThornton/software-factory --skill factory-setup
 ```
 
-Add `-g` to install it for all your projects, or `--agent <name>` to target one agent. Use your own fork's `owner/repo` if you copied the template. This installs only the skill's folder. The skill reads the role templates and playbooks from the full repo, so if they're missing it offers to clone the template or read them from GitHub.
+Add `-g` to install it for all your projects, or `--agent <name>` to target one agent. Use your own fork's `owner/repo` if you copied the template. This installs only the skill's folder. The skill reads the role templates and playbooks from the full repo, so if they're missing it asks for your factory home or offers to clone one.
 
 **Manual install**
 
@@ -71,20 +75,22 @@ Copy the `skills/factory-setup/` folder into your agent's skills folder, such as
 
 ## Getting started
 
-1. Copy this template into a new repo, or clone it onto the machine you'll work from.
-2. Point your Grok Bot at the checkout and run the `factory-setup` skill.
+1. Clone or fork this repository once onto the machine you'll work from, or reuse your existing factory home.
+2. Point your Grok Bot at the project workspace and run the `factory-setup` skill. Run it again in the same factory home for each additional project.
 
 The skill:
-1. Finds the factory's templates and playbooks.
-2. Analyzes the workspace or repository, read-only, to infer the product, stack, team size, tracker, environments, pipeline, and protected paths. If the workspace is empty or new, it asks for a short description and infers the rest from that.
-3. Presents one proposal for the whole factory, with evidence: project basics, tracker, core team, number of Devs, specialty bots, the Lead's board access, merge policy, and environments. You can add any role you want.
-4. Asks you to confirm or change anything at once. It asks only about details it couldn't infer, such as the tracker key or UAT URL.
-5. After you confirm, writes `projects/<project>.md`, including **Environments and pipeline** and **Merge policy**, and creates the bots. Bots read the environments section to know where to build, test, and deploy.
+1. Finds your factory home, its templates, and its playbooks.
+2. Analyzes the workspace, read-only, and detects sibling repositories to infer the product, stack, team size, tracker, environments, pipeline, conventions, and protected paths. If the workspace is empty or new, it asks for a short description and infers the rest from that.
+3. Presents one proposal for the whole factory, with evidence: the project name and folder, the repositories the project spans, tracker, core team, number of Devs, specialty bots, the Lead's board access, merge policy, and environments. You can add any role you want.
+4. Asks you to confirm or change anything at once, including which repositories belong to the project. It asks only about details it couldn't infer, such as the tracker key or UAT URL.
+5. After you confirm, creates `projects/<project-slug>/project.md` and `projects/<project-slug>/preferences.md`, then creates the bots with self-contained descriptions.
+6. Offers an optional backup of the project folder to a private repository or cloud drive.
 
 Auto-merge is off by default. The maintainer can opt in and customize the [merge policy](playbooks/merge-policy.md). Role templates are offered for review: ask to see or tweak any of them, and the skill shows a draft scope for any role without a template. Nothing is created until you confirm the proposal. The skill records secret names and storage locations, never secret values.
 
 ## Repo layout
 
+    .gitignore
     README.md
     bots/
       _core/
@@ -119,19 +125,21 @@ Auto-merge is off by default. The maintainer can opt in and customize the [merge
         notion.md
         other.md
     projects/
-      _template.md
+      _template/
+        preferences.md
+        project.md
 
-After confirmation, setup creates `projects/<project>.md` and `bots/<bot-name>/ROLE.md` for each bot. For another tracker, it also creates a filled copy of `playbooks/trackers/other.md`. You can add shared skills for specific roles under `skills/`.
+After confirmation, setup creates the git-ignored folder `projects/<project-slug>/` with `project.md`, containing the project's repositories, trackers, merge policy, and team roster, and `preferences.md`, containing conventions, test commands, and any role customizations. For another tracker, it also stores a filled copy of `playbooks/trackers/other.md` in that folder. You can add shared skills for specific roles under `skills/`.
 
 ## Playbooks
 
-Three playbooks apply to every project: [handoffs](playbooks/handoffs.md), [proof](playbooks/proof.md), and [merge policy](playbooks/merge-policy.md). The merge settings in the project file still take precedence over the default merge rules.
+Three playbooks apply to every project: [handoffs](playbooks/handoffs.md), [proof](playbooks/proof.md), and [merge policy](playbooks/merge-policy.md). The merge settings in the project's `project.md` still take precedence over the default merge rules.
 
-Tracker playbooks are specific to each project. Setup links only the chosen tracker's playbook in the project file: usually one, occasionally two, for example GitHub Issues for bugs and Linear for planning. Bots read only the tracker playbooks linked there.
+Tracker playbooks are specific to each project. Setup links only the chosen tracker's playbook in `project.md`: usually one, occasionally two, for example GitHub Issues for bugs and Linear for planning. Bots read only the tracker playbooks linked there.
 
 ## Trackers
 
-The factory is tracker-agnostic, with playbooks for Linear, Jira, Notion, GitHub Issues, and a fill-in template for any other tracker. Each project names its tracker in its project file, and bots use that tracker's connector. Bot profiles and skills say "ticket" and "tracker", never a specific product.
+The factory is tracker-agnostic, with playbooks for Linear, Jira, Notion, GitHub Issues, and a fill-in template for any other tracker. Each project names its tracker in `project.md`, and bots use that tracker's connector. Bot profiles and skills say "ticket" and "tracker", never a specific product.
 
 | Tracker | Used for | Notes |
 |---|---|---|
@@ -157,10 +165,13 @@ Every handoff uses the same sections, in the same order. See [handoffs](playbook
 - Only the Lead talks to the human.
 - The bot that writes the code never reviews it.
 - Every pull request carries proof.
-- Merges follow the **Merge policy** in the project file. Standard changes need the person's approval; Low-risk changes are auto-merged only if the maintainer opted in. Never auto-merge if CI is failing or the Lead is unsure.
+- Merges follow the **Merge policy** in the project's `project.md`. Standard changes need the person's approval; Low-risk changes are auto-merged only if the maintainer opted in. Never auto-merge if CI is failing or the Lead is unsure.
 - Production deploys need human approval unless the project says otherwise.
 - Secrets, connector logins, and bot memory are never committed.
 
-## Syncing
+## Updating and backups
 
-The repo is the source of truth. Changes to bots, skills, or routines get committed here. A sync routine exports the live setup to a branch so any drift shows up as a diff.
+- Run `git pull` in your factory home to update the shared templates and playbooks. Project folders under `projects/` are git-ignored, so pulling doesn't change them.
+- Existing bots' descriptions don't update automatically. Run the `factory-setup` skill's **Refresh bot descriptions from templates** section; it shows the changes, keeps each project's customizations, and updates bots after you approve.
+- Project folders aren't in version control. Back them up to a private repository or cloud drive if you need a copy. Backup is optional.
+- If you move your factory home, refresh the bot descriptions and project files so their absolute paths point to the new location.
