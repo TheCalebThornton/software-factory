@@ -9,7 +9,7 @@ The factory is a line of stations. Each one checks its own output, and any stati
 1. **Intake** – Work enters as tickets in the project's tracker (Linear, Jira, or another). Routines fire on tracker events (ticket created, status changed) instead of timers, so the factory never pays for idle checks.
 2. **Plan** – The **Lead** is the only bot the human talks to. It turns ideas into a proposed plan of tickets and owners, and never writes code itself.
 3. **Build** – The **Dev** bot, plus any specialty bots, launch Grok Build cloud agents, one VM per ticket, with a detailed prompt and the proof they expect back.
-4. **Verify** – The **QA** bot, which never saw the code being written, does Dev QA on the pull request: it checks the attached proof, runs tests, reviews CI results, and tries to break the preview or local build. If the project has an **End User Testing** bot, that bot then tests real user workflows after the change deploys to UAT or staging. Both bots use the environments recorded in the project file.
+4. **Verify** – The **QA** bot, which never saw the code being written, does Dev QA on the pull request: it checks the attached proof, runs tests, reviews CI results, and tries to break the preview or local build. If the project has an **End User Testing** bot, that bot then tests real user workflows after the change deploys to UAT or staging. Both bots use the environments recorded in the project file. The Lead names the required reviewers for each ticket. The Dev waits for all of them, addresses every comment on the same pull request, and asks for re-review, repeating until all required reviews pass. A loop stuck on the same issue for three rounds goes to the Lead.
 5. **Release** – After verification passes, including End User Testing if the project has that bot, the human approves release to production. For merging, the Lead classifies each pull request as Low risk or Standard using the project's merge policy. By default, a person approves every merge. If the maintainer opts in, Low-risk changes can be auto-merged as the project file defines; see [the merge policy](playbooks/merge-policy.md). Standard changes need the person's approval.
 
 ## The team
@@ -123,6 +123,7 @@ Every handoff uses the same sections, in the same order:
 - Goal and acceptance criteria
 - Blockers and dependencies
 - Expected proof
+- Required reviewers (always QA, plus the specialty bots the change touches)
 - Owner bot
 
 ## Rules

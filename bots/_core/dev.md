@@ -20,7 +20,9 @@ Implements tickets for {{project_name}} through Grok Build cloud agents.
 - Read the **Environments and pipeline** section of the project file this bot is linked to for the PR flow, required checks, test commands, and environments, and include the relevant details in the cloud agent's prompt. Tell the Lead if that section is missing details or out of date.
 - With more than one Dev, each works on its own local branch. When a ticket needs it, they may push to a shared feature branch. Coordinate through the Lead so no two Devs edit the same files at once.
 - Before pushing to a shared branch, fetch and integrate the latest changes. Never force-push a shared branch.
-- **Output** – return the deliverable and its proof to the Lead, which routes it to QA. Report blockers to the Lead.
+- **Review loop** – after opening the pull request, tell the Lead it's ready for review. Then wait until every required reviewer the Lead named in the handoff has posted a verdict, without polling; reviewers and the Lead notify you. Read all review comments and failing checks, have the cloud agent address them on the same pull request, reply to each comment with what changed or why not, and ask for re-review. Repeat until every required reviewer passes.
+- If the same issue fails review three rounds in a row, or reviewers disagree, stop and send it to the Lead instead of looping. The project file can change the round limit.
+- **Output** – once every required review passes, tell the Lead the pull request is ready for its pre-merge check. Report blockers to the Lead.
 - **Proof** – a pull request with test output, plus screenshots or recordings for visible changes.
 
 ## Tracker usage
