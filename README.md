@@ -9,8 +9,8 @@ The factory is a line of stations. Each one checks its own output, and any stati
 1. **Intake** – Work enters as tickets in the project's tracker (Linear, Jira, or another). Routines fire on tracker events (ticket created, status changed) instead of timers, so the factory never pays for idle checks.
 2. **Plan** – The **Lead** is the only bot the human talks to. It turns ideas into a proposed plan of tickets and owners, and never writes code itself.
 3. **Build** – The **Dev** bot, plus any specialty bots, launch Grok Build cloud agents, one VM per ticket, with a detailed prompt and the proof they expect back.
-4. **Verify** – The **QA** bot, which never saw the code being written, tries to break each pull request and checks the attached proof (tests, recordings).
-5. **Release** – The human approves merges. Low-risk changes can later be allowed to merge automatically once the pipeline has earned trust.
+4. **Verify** – The **QA** bot, which never saw the code being written, does Dev QA on the pull request: it checks the attached proof, runs tests, reviews CI results, and tries to break the preview or local build. If the project has an **End User Testing** bot, that bot then tests real user workflows after the change deploys to UAT or staging. Both bots use the environments recorded in the project file.
+5. **Release** – After verification passes, including End User Testing if the project has that bot, the human approves release to production. The human approves merges; low-risk changes can later be allowed to merge automatically once the pipeline has earned trust.
 
 ## The team
 
@@ -20,7 +20,7 @@ The factory is a line of stations. Each one checks its own output, and any stati
 |---|---|
 | Lead | Planning, routing, and talking to the human. Never writes code. |
 | Dev | Implementing tickets through cloud agents and opening pull requests with proof. |
-| QA | Testing and reviewing work it didn't write. |
+| QA | Dev QA on pull requests: testing and reviewing work it didn't write. |
 
 Default templates for both core and specialty bots are in `bots/_core/` and `bots/_specialty/`. A second or additional Dev uses `bots/_core/dev.md`.
 
@@ -30,6 +30,7 @@ Default templates for both core and specialty bots are in `bots/_core/` and `bot
 | Is fintech, SaaS, or handles money or customer data | [Security Auditor](bots/_specialty/security-auditor.md), [PII and Data Handling](bots/_specialty/pii-data-handling.md), [Performance](bots/_specialty/performance.md), [Compliance](bots/_specialty/compliance.md) |
 | Has a user-facing UI | [UI/UX](bots/_specialty/ui-ux.md) |
 | Is a game | [Game Designer](bots/_specialty/game-designer.md), [Art](bots/_specialty/art.md), [Sound](bots/_specialty/sound.md), [Music](bots/_specialty/music.md) |
+| Has a deployed environment where end users matter | [End User Testing](bots/_specialty/end-user-testing.md) |
 | Runs services in production | [DevOps/Infra](bots/_specialty/devops-infra.md), [Observability](bots/_specialty/observability.md) |
 | Has heavy docs or an audit trail | [Auditor/Docs](bots/_specialty/docs-auditor.md) |
 | Has big features that cut across several systems | [Architect](bots/_specialty/architect.md) |
@@ -52,13 +53,16 @@ What the Lead may do on the board is set per project:
 
 The skill asks:
 1. Project name, repository, and base branch.
-2. Which ticket tracker (Linear, Jira, or other) and the team or project key.
-3. Whether the Lead can create stories or only read the board.
-4. Which specialty bots you want. You can name any role, and it suggests some that fit.
+2. Gaps in the discovered environments and pipeline.
+3. Which ticket tracker (Linear, Jira, or other) and the team or project key.
+4. Whether the Lead can create stories or only read the board.
+5. Which specialty bots you want. You can name any role, and it suggests some that fit.
+
+After project basics, the skill scans the project's code repository for CI workflows, the branch and pull request flow, deployments, environments, cloud services, and test commands. It shows each finding with its source file and asks only about missing or conflicting details. It records secret names and storage locations, never secret values.
 
 For each core and specialty bot, the skill shows a short summary of the default role template, if one exists, and asks whether it looks right or needs changes. Templates are offered for review, never auto-applied. For a role without a template, the skill drafts a scope for review.
 
-It then writes `projects/<project>.md` and creates the bots.
+It then writes `projects/<project>.md`, including **Environments and pipeline**, and creates the bots. Bots read that section to know where to build, test, and deploy.
 
 ## Repo layout
 
@@ -75,7 +79,7 @@ It then writes `projects/<project>.md` and creates the bots.
       trackers/<tracker>.md                  # status names, PR linking, trigger events
     projects/
       _template.md
-      <project>.md                           # tracker, key, Lead access, team, domain rules
+      <project>.md                           # tracker, key, Lead access, environments, pipeline, team, domain rules
 
 ## Trackers
 

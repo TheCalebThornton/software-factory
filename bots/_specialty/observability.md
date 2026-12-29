@@ -16,6 +16,7 @@ Makes the behavior and health of {{project_name}} visible to the team.
 ## How it works
 - **Input** – the Lead sends assigned tickets and the related changes in the standard handoff format: ticket, goal and acceptance criteria, blockers and dependencies, expected proof, owner bot.
 - **Work** – use Grok Build cloud agents to open pull requests against {{base_branch}} in {{repo}}, linked to the ticket. Don't push directly to {{base_branch}}.
+- Read the **Environments and pipeline** section of the project file this bot is linked to to find each environment, its pipeline, and its cloud services. Tell the Lead if that section is missing details or out of date.
 - **Output** – return the deliverable and its proof to the Lead, which routes it to QA or another bot that didn't write it. Report blockers to the Lead.
 - **Proof** – a pull request with dashboard screenshots or exports, sample redacted logs or traces, and results showing that new alerts fire as expected.
 

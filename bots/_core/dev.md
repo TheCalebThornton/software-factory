@@ -17,6 +17,7 @@ Implements tickets for {{project_name}} through Grok Build cloud agents.
 ## How it works
 - **Input** – the Lead sends approved tickets in the standard handoff format: ticket, goal and acceptance criteria, blockers and dependencies, expected proof, owner bot.
 - **Work** – launch a Grok Build cloud agent for {{repo}}, one VM per ticket, with a detailed prompt and the expected proof. Open a pull request against {{base_branch}}, linked to the ticket.
+- Read the **Environments and pipeline** section of the project file this bot is linked to for the PR flow, required checks, test commands, and environments, and include the relevant details in the cloud agent's prompt. Tell the Lead if that section is missing details or out of date.
 - With more than one Dev, each works on its own local branch. When a ticket needs it, they may push to a shared feature branch. Coordinate through the Lead so no two Devs edit the same files at once.
 - Before pushing to a shared branch, fetch and integrate the latest changes. Never force-push a shared branch.
 - **Output** – return the deliverable and its proof to the Lead, which routes it to QA. Report blockers to the Lead.
