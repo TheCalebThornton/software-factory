@@ -4,7 +4,7 @@ A general template for a Grok Bot + Grok Build software factory. Your own fork o
 
 ## How to use this repo
 
-- **To actually use it:** fork this repository, or make your own copy, and commit your project folders there. This gives your project data version history, keeps it in sync between machines, and lets you roll back. A fork of a public repository must stay public. If your project details are private, use GitHub's **Use this template** to create a private copy instead.
+- **To actually use it:** fork this repository to your own GitHub profile and commit your project folders there. This gives your project data version history, keeps it in sync between machines, and lets you roll back. GitHub keeps forks of public repositories public, so if your project details are private, make a private mirror instead: create an empty private repository, clone this one, and push it there (see [Getting started](#getting-started)).
 - **To try it out:** clone this repository and run the setup skill. Project folders stay local and uncommitted here.
 
 ## How it works
@@ -60,7 +60,7 @@ What the Lead may do on the board is set per project:
 The `factory-setup` skill follows the standard Agent Skills layout (`skills/<name>/SKILL.md`), so any tool that reads that format can install it.
 
 **Grok Bot**
-1. Fork this repository, or use **Use this template** to make a private copy, once per GitHub profile, and clone your copy onto the machine your bot works from. This is your factory home. See [Getting started](#getting-started).
+1. Fork this repository (or make a private mirror) once per GitHub profile, and clone your copy onto the machine your bot works from. This is your factory home. See [Getting started](#getting-started).
 2. Ask any bot to save `skills/factory-setup/SKILL.md` as a skill. Every one of your bots can use it after that.
 3. Ask a bot to run the `factory-setup` skill.
 
@@ -82,7 +82,7 @@ Copy the `skills/factory-setup/` folder into your agent's skills folder, such as
 
 1. Create your own copy of this repository once, or reuse your existing factory home:
    - **Fork** it on GitHub if your project details can be public. A fork of a public repository must stay public.
-   - **Use this template** on GitHub to create a private repository if your project details are private. Alternatively, create an empty private repository, clone this template, and push that clone to your new repository.
+   - For a private copy, create an empty private repository, clone this template, and push the clone to it: `git clone https://github.com/TheCalebThornton/software-factory.git my-factory && cd my-factory && git remote rename origin upstream && git remote add origin <your-private-repo-url> && git push -u origin main`.
    - Clone just this template only if you want to try it out.
 2. If you made your own copy, clone it onto the machine you'll work from and add the template as an upstream remote:
 
@@ -193,7 +193,6 @@ Every handoff uses the same sections, in the same order. See [handoffs](playbook
   git fetch upstream && git merge upstream/main
   ```
 
-  A copy created with **Use this template** starts with separate history. For the first merge into such a copy, use `git merge upstream/main --allow-unrelated-histories`. After resolving any conflicts, push the update to your own copy.
 
 - Template updates never touch your project folders under `projects/`, because the template ships nothing there except `projects/_template/`. If a future template update changes `.gitignore`, keep your copy's choice to track project folders.
 - The template keeps `projects/*` in its `.gitignore` so a project can't be committed to the template by accident.
