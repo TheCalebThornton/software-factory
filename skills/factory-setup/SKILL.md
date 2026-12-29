@@ -41,7 +41,7 @@ Ask: "What specialty bots does this project need?" The person may name any role.
 | Is a game | [Game Designer](../../bots/_specialty/game-designer.md), [Art](../../bots/_specialty/art.md), [Sound](../../bots/_specialty/sound.md), [Music](../../bots/_specialty/music.md) |
 | Runs services in production | [DevOps/Infra](../../bots/_specialty/devops-infra.md), [Observability](../../bots/_specialty/observability.md) |
 | Has heavy docs or an audit trail | [Auditor/Docs](../../bots/_specialty/docs-auditor.md) |
-| Has a large codebase, several services, or big cross-cutting features | [Architect](../../bots/_specialty/architect.md) |
+| Has big features that cut across several systems | [Architect](../../bots/_specialty/architect.md) |
 | Has a large or parallel backlog | [A second Dev](../../bots/_core/dev.md) |
 
 Suggest only the roles that fit. For example, a fintech app needs a Security Auditor, PII and Data Handling, Performance, and Compliance, while a client-side offline game needs none of those.
