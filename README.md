@@ -46,6 +46,29 @@ What the Lead may do on the board is set per project:
 - **Create and assign** – after you approve its plan, it creates stories and assigns them.
 - **Read only** – it reads the board and suggests tickets, and you create them.
 
+## Installing the setup skill
+
+The `factory-setup` skill follows the standard Agent Skills layout (`skills/<name>/SKILL.md`), so any tool that reads that format can install it.
+
+**Grok Bot**
+1. Clone this repo, or your copy of it, onto the machine your bot works from.
+2. Ask any bot to save `skills/factory-setup/SKILL.md` as a skill. Every one of your bots can use it after that.
+3. Ask a bot to run the `factory-setup` skill.
+
+**Claude Code, Cursor, Codex, GitHub Copilot, and other agents**
+
+Install it with the open `skills` CLI (requires Node.js):
+
+```bash
+npx skills add TheCalebThornton/software-factory --skill factory-setup
+```
+
+Add `-g` to install it for all your projects, or `--agent <name>` to target one agent. Use your own fork's `owner/repo` if you copied the template.
+
+**Manual install**
+
+Copy the `skills/factory-setup/` folder into your agent's skills folder, such as `.claude/skills/`, `.cursor/skills/`, or `.agents/skills/`.
+
 ## Getting started
 
 1. Copy this template into a new repo, or clone it onto the machine you'll work from.
