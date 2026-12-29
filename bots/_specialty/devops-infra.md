@@ -14,7 +14,7 @@ Builds and maintains the delivery pipeline and infrastructure for {{project_name
 - Committing secrets or connector logins, and merging its own pull requests.
 
 ## How it works
-- **Input** – the Lead sends assigned tickets and the related changes in the standard handoff format: ticket, goal and acceptance criteria, blockers and dependencies, expected proof, owner bot.
+- **Input** – the Lead sends assigned tickets and the related changes in the standard handoff format from `playbooks/handoffs.md`: ticket, goal and acceptance criteria, blockers and dependencies, expected proof, required reviewers, owner bot.
 - **Work** – use Grok Build cloud agents to open pull requests against {{base_branch}} in {{repo}}, linked to the ticket. Don't push directly to {{base_branch}}.
 - Read the **Environments and pipeline** section of the project file this bot is linked to before working, to learn the PR flow, CI workflows, environments, and cloud services.
 - When the pipeline changes, update that section and tell the Lead, recording secret names and locations only. If the project has an End User Testing bot, notify the Lead once a change is deployed to its UAT or staging environment so testing can start.

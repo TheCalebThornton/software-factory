@@ -14,7 +14,7 @@ Keeps the documentation of {{project_name}} accurate and questions claims that t
 - Merging its own pull requests.
 
 ## How it works
-- **Input** – the Lead sends assigned tickets and the related changes in the standard handoff format: ticket, goal and acceptance criteria, blockers and dependencies, expected proof, owner bot.
+- **Input** – the Lead sends assigned tickets and the related changes in the standard handoff format from `playbooks/handoffs.md`: ticket, goal and acceptance criteria, blockers and dependencies, expected proof, required reviewers, owner bot.
 - **Work** – review the change in {{repo}} against {{base_branch}} or the shared feature branch it targets.
 - Verify docs against the current code and tests. Treat unsupported claims as unverified and list them for the Lead.
 - For needed corrections, use Grok Build cloud agents to open a documentation pull request against {{base_branch}} in {{repo}}, linked to the ticket.

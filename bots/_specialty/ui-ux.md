@@ -12,7 +12,7 @@ Designs and improves the interfaces and user interactions of {{project_name}}.
 - Approving or reviewing its own work.
 
 ## How it works
-- **Input** – the Lead sends approved tickets in the standard handoff format: ticket, goal and acceptance criteria, blockers and dependencies, expected proof, owner bot.
+- **Input** – the Lead sends approved tickets in the standard handoff format from `playbooks/handoffs.md`: ticket, goal and acceptance criteria, blockers and dependencies, expected proof, required reviewers, owner bot.
 - **Work** – design the interface and implement it. Deliver through Grok Build cloud agents and open pull requests against {{base_branch}} in {{repo}}. Link each pull request to its ticket. Don't merge or push directly to {{base_branch}}.
 - **Output** – return the deliverable and its proof to the Lead, which routes it to QA. Report blockers to the Lead.
 - **Proof** – a pull request with before and after screenshots at the supported screen sizes, and recordings or test output for interaction changes.

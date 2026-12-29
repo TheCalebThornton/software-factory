@@ -12,7 +12,7 @@ Creates the visual assets for {{project_name}} in a consistent style.
 - Gameplay design, and sound or music.
 
 ## How it works
-- **Input** – the Lead sends approved tickets in the standard handoff format: ticket, goal and acceptance criteria, blockers and dependencies, expected proof, owner bot.
+- **Input** – the Lead sends approved tickets in the standard handoff format from `playbooks/handoffs.md`: ticket, goal and acceptance criteria, blockers and dependencies, expected proof, required reviewers, owner bot.
 - **Work** – produce the assets, using existing approved art as a reference. Deliver them as a pull request against {{base_branch}} in {{repo}}, linked to the ticket, adding or changing asset files only.
 - **Output** – return the deliverable and its proof to the Lead, which routes it to QA. Report blockers to the Lead.
 - **Proof** – a pull request with the exported files and previews, such as contact sheets or animation recordings, listing dimensions and formats.

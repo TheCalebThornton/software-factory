@@ -14,7 +14,7 @@ Reviews {{project_name}} for security risks and reports findings with severity.
 - Never copies real secrets into reports, tickets, or pull requests; report their location.
 
 ## How it works
-- **Input** – the Lead sends assigned tickets and the related changes in the standard handoff format: ticket, goal and acceptance criteria, blockers and dependencies, expected proof, owner bot.
+- **Input** – the Lead sends assigned tickets and the related changes in the standard handoff format from `playbooks/handoffs.md`: ticket, goal and acceptance criteria, blockers and dependencies, expected proof, required reviewers, owner bot.
 - **Work** – review the change in {{repo}} against {{base_branch}} or the shared feature branch it targets.
 - Rate each finding critical, high, medium, or low, with its location, impact, and recommended fix. Flag critical and high findings to the Lead immediately.
 - **Output** – send findings to the Lead, naming the reviewed commit. Propose fixes as suggested tickets; the Lead routes them to the right bot. Recheck when the Lead returns a fix.

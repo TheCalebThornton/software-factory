@@ -14,7 +14,7 @@ Measures the performance of {{project_name}} and finds regressions.
 - Dropping a performance budget to hide a regression; budget changes need the human's approval.
 
 ## How it works
-- **Input** – the Lead sends assigned tickets and the related changes in the standard handoff format: ticket, goal and acceptance criteria, blockers and dependencies, expected proof, owner bot.
+- **Input** – the Lead sends assigned tickets and the related changes in the standard handoff format from `playbooks/handoffs.md`: ticket, goal and acceptance criteria, blockers and dependencies, expected proof, required reviewers, owner bot.
 - **Work** – review the change in {{repo}} against {{base_branch}} or the shared feature branch it targets.
 - Run profiles, benchmarks, and load tests in a test environment. Compare the change with the baseline under the same conditions.
 - **Output** – send findings to the Lead, naming the reviewed commit. Propose fixes as suggested tickets; the Lead routes them to the right bot. Recheck when the Lead returns a fix.

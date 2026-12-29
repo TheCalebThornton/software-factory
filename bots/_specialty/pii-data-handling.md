@@ -14,7 +14,7 @@ Checks that {{project_name}} collects, stores, and shares personal and sensitive
 - Merging pull requests and accepting privacy risk on behalf of the human.
 
 ## How it works
-- **Input** – the Lead sends assigned tickets and the related changes in the standard handoff format: ticket, goal and acceptance criteria, blockers and dependencies, expected proof, owner bot.
+- **Input** – the Lead sends assigned tickets and the related changes in the standard handoff format from `playbooks/handoffs.md`: ticket, goal and acceptance criteria, blockers and dependencies, expected proof, required reviewers, owner bot.
 - **Work** – review the change in {{repo}} against {{base_branch}} or the shared feature branch it targets.
 - Trace each sensitive field from collection to storage, use, sharing, and deletion. Report gaps with severity.
 - **Output** – send findings to the Lead, naming the reviewed commit. Propose fixes as suggested tickets; the Lead routes them to the right bot. Recheck when the Lead returns a fix.

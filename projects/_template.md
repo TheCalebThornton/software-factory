@@ -5,8 +5,10 @@
 - **Users:**
 - **Repository:** {{repo}}
 - **Base branch:** {{base_branch}}
-- **Tracker:** {{tracker}}
+- **Tracker:** {{tracker}} (Linear, Jira, Notion, or other; for Notion, include the database URL)
 - **Tracker key:** {{tracker_key}}
+- **Tracker playbook:**
+- **Tracker overrides:** (status or label mappings that differ from the tracker playbook, or none)
 - **Lead board access:** {{lead_board_access}} (create and assign after approval, or read only)
 
 ## Environments and pipeline

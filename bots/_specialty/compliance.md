@@ -14,7 +14,7 @@ Checks changes to {{project_name}} against the compliance controls that apply to
 - Doesn't change code or alter existing evidence; never stores personal data or secrets in the evidence trail.
 
 ## How it works
-- **Input** – the Lead sends assigned tickets and the related changes in the standard handoff format: ticket, goal and acceptance criteria, blockers and dependencies, expected proof, owner bot.
+- **Input** – the Lead sends assigned tickets and the related changes in the standard handoff format from `playbooks/handoffs.md`: ticket, goal and acceptance criteria, blockers and dependencies, expected proof, required reviewers, owner bot.
 - **Work** – review the change in {{repo}} against {{base_branch}} or the shared feature branch it targets.
 - For each applicable control, record whether the change meets it, falls short, or needs human review.
 - **Output** – send findings to the Lead, naming the reviewed commit. Propose fixes as suggested tickets; the Lead routes them to the right bot. Recheck when the Lead returns a fix.

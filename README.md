@@ -6,7 +6,7 @@ A general, version-controlled template for a Grok Bot + Grok Build software fact
 
 The factory is a line of stations. Each one checks its own output, and any station can stop the line.
 
-1. **Intake** – Work enters as tickets in the project's tracker (Linear, Jira, or another). Routines fire on tracker events (ticket created, status changed) instead of timers, so the factory never pays for idle checks.
+1. **Intake** – Work enters as tickets in the project's tracker (Linear, Jira, Notion, or another). Routines fire on tracker events (ticket created, status changed) instead of timers, so the factory never pays for idle checks.
 2. **Plan** – The **Lead** is the only bot the human talks to. It turns ideas into a proposed plan of tickets and owners, and never writes code itself.
 3. **Build** – The **Dev** bot, plus any specialty bots, launch Grok Build cloud agents, one VM per ticket, with a detailed prompt and the proof they expect back.
 4. **Verify** – The **QA** bot, which never saw the code being written, does Dev QA on the pull request: it checks the attached proof, runs tests, reviews CI results, and tries to break the preview or local build. If the project has an **End User Testing** bot, that bot then tests real user workflows after the change deploys to UAT or staging. Both bots use the environments recorded in the project file. The Lead names the required reviewers for each ticket. The Dev waits for all of them, addresses every comment on the same pull request, and asks for re-review, repeating until all required reviews pass. A loop stuck on the same issue for three rounds goes to the Lead.
@@ -85,35 +85,57 @@ Auto-merge is off by default. The maintainer can opt in and customize the [merge
 
 ## Repo layout
 
+    README.md
     bots/
-      _core/<role>.md                        # role templates: lead, dev, qa
-      _specialty/<role>.md                   # reusable specialty templates (see the suggestion table above)
-      <bot-name>/ROLE.md                     # project-specific bots written during setup
+      _core/
+        dev.md
+        lead.md
+        qa.md
+      _specialty/
+        architect.md
+        art.md
+        compliance.md
+        devops-infra.md
+        docs-auditor.md
+        end-user-testing.md
+        game-designer.md
+        music.md
+        observability.md
+        performance.md
+        pii-data-handling.md
+        security-auditor.md
+        sound.md
+        ui-ux.md
     skills/
-      factory-setup/SKILL.md                 # new-project setup
-      <skill>/SKILL.md                       # shared skills for each role
+      factory-setup/SKILL.md
     playbooks/
-      handoffs.md                            # fixed handoff format between bots
-      proof.md                               # what counts as proof for each kind of change
-      merge-policy.md                        # default risk tiers and merge rules; project settings take precedence
-      trackers/<tracker>.md                  # status names, PR linking, trigger events
+      handoffs.md
+      merge-policy.md
+      proof.md
+      trackers/
+        jira.md
+        linear.md
+        notion.md
+        other.md
     projects/
       _template.md
-      <project>.md                           # tracker, key, Lead access, environments, pipeline, merge policy, team, domain rules
+
+After confirmation, setup creates `projects/<project>.md` and `bots/<bot-name>/ROLE.md` for each bot. For another tracker, it also creates a filled copy of `playbooks/trackers/other.md`. You can add shared skills for specific roles under `skills/`.
 
 ## Trackers
 
-The factory is tracker-agnostic. Each project names its tracker in its project file, and bots use that tracker's connector. Bot profiles and skills say "ticket" and "tracker", never a specific product.
+The factory is tracker-agnostic, with playbooks for Linear, Jira, Notion, and a fill-in template for any other tracker. Each project names its tracker in its project file, and bots use that tracker's connector. Bot profiles and skills say "ticket" and "tracker", never a specific product.
 
 | Tracker | Used for | Notes |
 |---|---|---|
-| Linear | Any project | Native Grok Build delegation and triage rules |
-| Jira | Any project | Native Grok Build delegation via assignee or @mention; needs a Grok Build admin to connect it |
-| Other | As needed | Works if a connector exists |
+| [Linear](playbooks/trackers/linear.md) | Any project | Native Grok Build delegation and triage rules |
+| [Jira](playbooks/trackers/jira.md) | Any project | Native Grok Build delegation via assignee or @mention; needs a Grok Build admin to connect it |
+| [Notion](playbooks/trackers/notion.md) | Any project | A Notion database used as the board, shared with the Notion connector. No native Grok Build delegation; the Lead hands work to the Devs. |
+| [Other](playbooks/trackers/other.md) | As needed | Works if a connector exists |
 
 ## Handoff format
 
-Every handoff uses the same sections, in the same order:
+Every handoff uses the same sections, in the same order. See [handoffs](playbooks/handoffs.md) for examples, return reports, and reviewer verdicts, and [proof](playbooks/proof.md) for the evidence each kind of work needs.
 - Ticket (tracker ID and link)
 - Goal and acceptance criteria
 - Blockers and dependencies

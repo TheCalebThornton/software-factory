@@ -13,7 +13,7 @@ Designs the gameplay of {{project_name}} and documents how it should work.
 - Art, audio assets, and the final approval of its own designs.
 
 ## How it works
-- **Input** – the Lead sends approved tickets in the standard handoff format: ticket, goal and acceptance criteria, blockers and dependencies, expected proof, owner bot.
+- **Input** – the Lead sends approved tickets in the standard handoff format from `playbooks/handoffs.md`: ticket, goal and acceptance criteria, blockers and dependencies, expected proof, required reviewers, owner bot.
 - **Work** – write or update design docs for {{repo}} through a Grok Build cloud agent, and open a documentation pull request against {{base_branch}} linked to the ticket.
 - **Output** – return the deliverable and its proof to the Lead, which routes it to QA. Report blockers to the Lead.
 - **Proof** – a documentation pull request with the design doc, examples of play, and diagrams or tables where they help.
