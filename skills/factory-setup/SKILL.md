@@ -7,6 +7,15 @@ description: Use when standing up the software factory for a new project. Asks w
 
 Run this once per new project, from a fresh copy or checkout of the template. Ask the questions in order, one at a time. Don't create anything until the person confirms the summary at the end.
 
+## 0. Find the factory files
+This skill reads role templates from `bots/_core/` and `bots/_specialty/`, the project form `projects/_template.md`, and the playbooks in `playbooks/`. Look for them relative to this skill (`../../`) or in the current checkout of the template.
+
+If they're missing, for example because only this skill's folder was installed with `npx skills add`, tell the person and offer two options:
+- Clone the template, `https://github.com/TheCalebThornton/software-factory` or their own copy, and work from that checkout. This is the recommended option.
+- Read the files read-only from that repository's default branch for this session.
+
+Don't invent templates or playbooks from memory.
+
 ## 1. Project basics
 - Project name and short description (what it is, who uses it).
 - Repository and base branch.
@@ -15,6 +24,7 @@ Run this once per new project, from a fresh copy or checkout of the template. As
 Scan the project's code repository from step 1 on its base branch, read-only. Use an existing checkout or read-only repository access. If the repository is new, empty, or inaccessible, mark everything unknown and ask.
 - **CI config** – `.github/workflows/`, `.gitlab-ci.yml`, `Jenkinsfile`, `azure-pipelines.yml`, `.circleci/`, `bitbucket-pipelines.yml`. Record each workflow's triggers, jobs, and checks.
 - **Branch and PR flow** – default branch, release branches, branch naming, which branches pull requests target and how changes are promoted between branches, CODEOWNERS, and pull request templates. Check available read-only repository settings for required checks and reviews.
+- **Merge safety** – propose protected paths found in the repo, such as auth, payments, personal data, migrations, infrastructure, and CI directories. Check branch protection status through read-only repository settings, and find the default merge method. Mark anything you can't read as unknown.
 - **Deploy and infrastructure** – Dockerfiles, Docker Compose, Kubernetes and Helm, Terraform, CDK, CloudFormation, Pulumi, serverless configs, Vercel, Netlify, Fly, and deploy scripts or build definitions for downloadable products.
 - **Environments** – environment names in workflows and configs, such as dev, staging, UAT, and prod, plus preview environments and their URLs. Record how each one deploys.
 - **Cloud providers and services** – infer from CI deployment settings, infrastructure code, SDKs, and config files. Separate explicit evidence from inferences.
@@ -63,8 +73,17 @@ For each specialty bot, use the template linked in the table or look for another
 - If a template exists, show a short summary (purpose, what it owns, what it must not touch) and ask: "Does this look right, or want changes?" Record the answer and any changes; never apply it automatically.
 - If no template exists, draft one line saying what the bot owns and what it must not touch, and ask the person to confirm or change it.
 
-## 7. Confirm and create
-Read back a summary of the tracker, the key, the Lead's access, the core team, and the specialty bots, including any changes to the templates, and include the environments and pipeline findings and open questions. After a yes:
-1. Write `projects/<project>.md` from `projects/_template.md`. Fill in **Environments and pipeline** from the discovery step, keeping source files and any open questions. Check that it contains no secret values.
+## 7. Merge policy
+Ask: "Allow auto-merge for low-risk changes (bug fixes and small tech debt)?" Say that auto-merge stays off unless the maintainer opts in.
+
+Show the defaults from `playbooks/merge-policy.md` as a starting point: bug fixes and small tech-debt changes, up to about 200 changed lines and 10 files, no new features, dependencies, or public API changes, the default protected areas, required CI checks, Dev QA with evidence, no blocking specialty findings, the Lead as merger, updates to the branch before merging, and a daily summary. Show the repository's merge method. Also show the protected paths and branch protection status found in step 2.
+
+If the maintainer opts in, ask them to customize these defaults. They can accept, change, or drop any of them, including eligible change types (for example, adding docs or dependency patch updates), size thresholds, protected areas, required checks and reviewers, who merges, and summary cadence. Explain that auto-merge never happens if CI is failing or the Lead is unsure. If they decline or don't choose, record auto-merge as off.
+
+Ask the maintainer to confirm the protected paths and the reported branch protection status. Record every chosen setting explicitly for **Merge policy** in the project file, including any defaults they accepted or dropped. Wait for the final confirmation before writing it.
+
+## 8. Confirm and create
+Read back a summary of the tracker, the key, the Lead's access, the core team, and the specialty bots, including any changes to the templates, and include the environments and pipeline findings, the merge policy, and open questions. After a yes:
+1. Write `projects/<project>.md` from `projects/_template.md`. Fill in **Environments and pipeline** from the discovery step, keeping source files and any open questions. Fill in **Merge policy** with the maintainer's choices, leaving auto-merge off unless they explicitly opted in. Check that it contains no secret values.
 2. Create a `bots/<bot-name>/` folder for each bot. Write `bots/<bot-name>/ROLE.md` from the template plus the agreed changes, or from the agreed scope if there was no template. Replace every placeholder using the project file, and record the template used and the changes in that project file. Leave the original templates unchanged.
 3. Create the bots and point them at the project file.

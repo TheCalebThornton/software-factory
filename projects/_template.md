@@ -46,6 +46,26 @@ Cite the source file for discovered details, or write "person" for details the p
 - **Open questions:**
   - None yet.
 
+## Merge policy
+
+Write the maintainer's final choices here. These are the only merge rules bots follow for this project; see `playbooks/merge-policy.md` for suggested defaults. Auto-merge is off unless the maintainer opts in. Never auto-merge if CI is failing or the Lead is unsure.
+
+- **Auto-merge:** off
+- **Low-risk change types:** (for example bug fixes and small tech debt, with the ticket labels or types used; optionally docs or dependency patch updates)
+- **Size thresholds:** (maximum changed lines and maximum changed files, or no limit)
+- **Additional Low-risk conditions:** (for example no new features, new dependencies, or public API changes)
+- **Protected areas and paths:**
+- **Required checks:** (CI checks and any testing, such as Dev QA with evidence)
+- **Required reviewers and blocking findings:**
+- **Branch protection:** (current status)
+- **Who merges Low-risk changes:**
+- **Branch update requirement:**
+- **Merge method:** (squash or merge)
+- **Auto-merge summary:** (sender and cadence: daily, per merge, or other)
+- **Revert handling:**
+- **Production deploy approval:**
+- **Dropped defaults:** (defaults the maintainer removed, or none)
+
 ## Core team
 
 ### Lead

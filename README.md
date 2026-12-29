@@ -10,7 +10,7 @@ The factory is a line of stations. Each one checks its own output, and any stati
 2. **Plan** – The **Lead** is the only bot the human talks to. It turns ideas into a proposed plan of tickets and owners, and never writes code itself.
 3. **Build** – The **Dev** bot, plus any specialty bots, launch Grok Build cloud agents, one VM per ticket, with a detailed prompt and the proof they expect back.
 4. **Verify** – The **QA** bot, which never saw the code being written, does Dev QA on the pull request: it checks the attached proof, runs tests, reviews CI results, and tries to break the preview or local build. If the project has an **End User Testing** bot, that bot then tests real user workflows after the change deploys to UAT or staging. Both bots use the environments recorded in the project file.
-5. **Release** – After verification passes, including End User Testing if the project has that bot, the human approves release to production. The human approves merges; low-risk changes can later be allowed to merge automatically once the pipeline has earned trust.
+5. **Release** – After verification passes, including End User Testing if the project has that bot, the human approves release to production. For merging, the Lead classifies each pull request as Low risk or Standard using the project's merge policy. By default, a person approves every merge. If the maintainer opts in, Low-risk changes can be auto-merged as the project file defines; see [the merge policy](playbooks/merge-policy.md). Standard changes need the person's approval.
 
 ## The team
 
@@ -63,7 +63,7 @@ Install it with the open `skills` CLI (requires Node.js):
 npx skills add TheCalebThornton/software-factory --skill factory-setup
 ```
 
-Add `-g` to install it for all your projects, or `--agent <name>` to target one agent. Use your own fork's `owner/repo` if you copied the template.
+Add `-g` to install it for all your projects, or `--agent <name>` to target one agent. Use your own fork's `owner/repo` if you copied the template. This installs only the skill's folder. The skill reads the role templates and playbooks from the full repo, so if they're missing it offers to clone the template or read them from GitHub.
 
 **Manual install**
 
@@ -80,12 +80,13 @@ The skill asks:
 3. Which ticket tracker (Linear, Jira, or other) and the team or project key.
 4. Whether the Lead can create stories or only read the board.
 5. Which specialty bots you want. You can name any role, and it suggests some that fit.
+6. Whether to allow auto-merge for low-risk changes. It is off by default. The skill shows default merge rules and the protected paths it found, and the maintainer can accept, change, or drop any of those defaults.
 
 After project basics, the skill scans the project's code repository for CI workflows, the branch and pull request flow, deployments, environments, cloud services, and test commands. It shows each finding with its source file and asks only about missing or conflicting details. It records secret names and storage locations, never secret values.
 
 For each core and specialty bot, the skill shows a short summary of the default role template, if one exists, and asks whether it looks right or needs changes. Templates are offered for review, never auto-applied. For a role without a template, the skill drafts a scope for review.
 
-It then writes `projects/<project>.md`, including **Environments and pipeline**, and creates the bots. Bots read that section to know where to build, test, and deploy.
+It then writes `projects/<project>.md`, including **Environments and pipeline** and **Merge policy**, and creates the bots. Bots read that section to know where to build, test, and deploy.
 
 ## Repo layout
 
@@ -99,10 +100,11 @@ It then writes `projects/<project>.md`, including **Environments and pipeline**,
     playbooks/
       handoffs.md                            # fixed handoff format between bots
       proof.md                               # what counts as proof for each kind of change
+      merge-policy.md                        # default risk tiers and merge rules; project settings take precedence
       trackers/<tracker>.md                  # status names, PR linking, trigger events
     projects/
       _template.md
-      <project>.md                           # tracker, key, Lead access, environments, pipeline, team, domain rules
+      <project>.md                           # tracker, key, Lead access, environments, pipeline, merge policy, team, domain rules
 
 ## Trackers
 
@@ -129,6 +131,8 @@ Every handoff uses the same sections, in the same order:
 - Only the Lead talks to the human.
 - The bot that writes the code never reviews it.
 - Every pull request carries proof.
+- Merges follow the **Merge policy** in the project file. Standard changes need the person's approval; Low-risk changes are auto-merged only if the maintainer opted in. Never auto-merge if CI is failing or the Lead is unsure.
+- Production deploys need human approval unless the project says otherwise.
 - Secrets, connector logins, and bot memory are never committed.
 
 ## Syncing
