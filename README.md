@@ -22,9 +22,20 @@ The factory is a line of stations. Each one checks its own output, and any stati
 | Dev | Implementing tickets through cloud agents and opening pull requests with proof. |
 | QA | Testing and reviewing work it didn't write. |
 
+Default templates for both core and specialty bots are in `bots/_core/` and `bots/_specialty/`. A second or additional Dev uses `bots/_core/dev.md`.
+
 **Specialty bots** – chosen per project during setup. The list is open-ended, and the setup skill suggests roles that fit. For example:
-- A fintech or financial app probably wants a **Security Auditor**, a **PII and Data Handling** bot, a **Performance** bot, and a **Compliance** bot.
-- A client-side offline game probably skips Security and adds **Game Designer**, **Art**, **Sound**, and **Music**.
+| If the project... | Suggest |
+|---|---|
+| Is fintech, SaaS, or handles money or customer data | [Security Auditor](bots/_specialty/security-auditor.md), [PII and Data Handling](bots/_specialty/pii-data-handling.md), [Performance](bots/_specialty/performance.md), [Compliance](bots/_specialty/compliance.md) |
+| Has a user-facing UI | [UI/UX](bots/_specialty/ui-ux.md) |
+| Is a game | [Game Designer](bots/_specialty/game-designer.md), [Art](bots/_specialty/art.md), [Sound](bots/_specialty/sound.md), [Music](bots/_specialty/music.md) |
+| Runs services in production | [DevOps/Infra](bots/_specialty/devops-infra.md), [Observability](bots/_specialty/observability.md) |
+| Has heavy docs or an audit trail | [Auditor/Docs](bots/_specialty/docs-auditor.md) |
+| Has a large codebase, several services, or big cross-cutting features | [Architect](bots/_specialty/architect.md) |
+| Has a large or parallel backlog | [A second Dev](bots/_core/dev.md) |
+
+Roles can be skipped when they don't fit; for example, a client-side offline game probably doesn't need Security Auditor.
 
 ## Working with the Lead
 
@@ -45,13 +56,16 @@ The skill asks:
 3. Whether the Lead can create stories or only read the board.
 4. Which specialty bots you want. You can name any role, and it suggests some that fit.
 
+For each core and specialty bot, the skill shows a short summary of the default role template, if one exists, and asks whether it looks right or needs changes. Templates are offered for review, never auto-applied. For a role without a template, the skill drafts a scope for review.
+
 It then writes `projects/<project>.md` and creates the bots.
 
 ## Repo layout
 
     bots/
-      _core/lead/  _core/dev/  _core/qa/     # role templates for the core team
-      _specialty/<role>/                     # reusable specialty templates (security, ui, art...)
+      _core/<role>.md                        # role templates: lead, dev, qa
+      _specialty/<role>.md                   # reusable specialty templates (see the suggestion table above)
+      <bot-name>/ROLE.md                     # project-specific bots written during setup
     skills/
       factory-setup/SKILL.md                 # new-project setup
       <skill>/SKILL.md                       # shared skills for each role
