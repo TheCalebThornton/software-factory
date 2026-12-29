@@ -1,6 +1,6 @@
 # Software Factory
 
-A general, version-controlled template for a Grok Bot + Grok Build software factory. It isn't tied to any project. Copy it into a new repo, or clone it onto any machine (a work laptop or a personal computer), run the setup skill, answer a few questions, and you get a factory specialized for that project.
+A general, version-controlled template for a Grok Bot + Grok Build software factory. It isn't tied to any project. Copy it into a new repo, or clone it onto any machine (a work laptop or a personal computer), run the setup skill, review the factory it proposes, and you get a factory specialized for that project.
 
 ## How it works
 
@@ -74,19 +74,14 @@ Copy the `skills/factory-setup/` folder into your agent's skills folder, such as
 1. Copy this template into a new repo, or clone it onto the machine you'll work from.
 2. Point your Grok Bot at the checkout and run the `factory-setup` skill.
 
-The skill asks:
-1. Project name, repository, and base branch.
-2. Gaps in the discovered environments and pipeline.
-3. Which ticket tracker (Linear, Jira, or other) and the team or project key.
-4. Whether the Lead can create stories or only read the board.
-5. Which specialty bots you want. You can name any role, and it suggests some that fit.
-6. Whether to allow auto-merge for low-risk changes. It is off by default. The skill shows default merge rules and the protected paths it found, and the maintainer can accept, change, or drop any of those defaults.
+The skill:
+1. Finds the factory's templates and playbooks.
+2. Analyzes the workspace or repository, read-only, to infer the product, stack, team size, tracker, environments, pipeline, and protected paths. If the workspace is empty or new, it asks for a short description and infers the rest from that.
+3. Presents one proposal for the whole factory, with evidence: project basics, tracker, core team, number of Devs, specialty bots, the Lead's board access, merge policy, and environments. You can add any role you want.
+4. Asks you to confirm or change anything at once. It asks only about details it couldn't infer, such as the tracker key or UAT URL.
+5. After you confirm, writes `projects/<project>.md`, including **Environments and pipeline** and **Merge policy**, and creates the bots. Bots read the environments section to know where to build, test, and deploy.
 
-After project basics, the skill scans the project's code repository for CI workflows, the branch and pull request flow, deployments, environments, cloud services, and test commands. It shows each finding with its source file and asks only about missing or conflicting details. It records secret names and storage locations, never secret values.
-
-For each core and specialty bot, the skill shows a short summary of the default role template, if one exists, and asks whether it looks right or needs changes. Templates are offered for review, never auto-applied. For a role without a template, the skill drafts a scope for review.
-
-It then writes `projects/<project>.md`, including **Environments and pipeline** and **Merge policy**, and creates the bots. Bots read that section to know where to build, test, and deploy.
+Auto-merge is off by default. The maintainer can opt in and customize the [merge policy](playbooks/merge-policy.md). Role templates are offered for review: ask to see or tweak any of them, and the skill shows a draft scope for any role without a template. Nothing is created until you confirm the proposal. The skill records secret names and storage locations, never secret values.
 
 ## Repo layout
 

@@ -1,11 +1,11 @@
 ---
 name: factory-setup
-description: Use when standing up the software factory for a new project. Asks which tracker, what the Lead may do on the board, and which specialty bots the project needs, then writes projects/<project>.md and creates the bots.
+description: Use when standing up the software factory for a new project. Analyzes the workspace or repository and proposes the whole factory, including the tracker, team, environments, and merge policy, for the person to confirm. Then writes projects/<project>.md and creates the bots.
 ---
 
 # Factory setup
 
-Run this once per new project, from a fresh copy or checkout of the template. Ask the questions in order, one at a time. Don't create anything until the person confirms the summary at the end.
+Run this once per new project, from a fresh copy or checkout of the template. Analyze first and propose the whole factory, so the person mostly confirms or tweaks it. Don't create anything until the person confirms the final proposal.
 
 ## 0. Find the factory files
 This skill reads role templates from `bots/_core/` and `bots/_specialty/`, the project form `projects/_template.md`, and the playbooks in `playbooks/`. Look for them relative to this skill (`../../`) or in the current checkout of the template.
@@ -16,12 +16,14 @@ If they're missing, for example because only this skill's folder was installed w
 
 Don't invent templates or playbooks from memory.
 
-## 1. Project basics
-- Project name and short description (what it is, who uses it).
-- Repository and base branch.
+## 1. Analyze the workspace
+Analyze the project's workspace or repository where this skill is run, read-only. If the person names another project repository, use that repository through an existing checkout or read-only access. If the current workspace contains only the factory template, ask which project repository or workspace to analyze, unless the person describes a new project. Don't mistake the factory's own files for the project's code.
 
-## 2. Discover environments and pipeline
-Scan the project's code repository from step 1 on its base branch, read-only. Use an existing checkout or read-only repository access. If the repository is new, empty, or inaccessible, mark everything unknown and ask.
+Skip dependency folders, build output, and generated files. Keep track of the source file for each finding, and mark missing or conflicting information as unknown.
+- **Product** – README and docs: what the product is, who uses it, and how to build and run it.
+- **Stack** – package manifests and dependencies, such as `package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `Gemfile`, `pom.xml`, Gradle files, `project.godot`, and Unity or Unreal project files. Identify languages and frameworks.
+- **Structure** – folders, separable areas such as frontend and backend, modules, user interface, and assets such as images, audio, and 3D models.
+- **Data** – data models and schemas, looking for payments or money and fields that could contain personal data.
 - **CI config** – `.github/workflows/`, `.gitlab-ci.yml`, `Jenkinsfile`, `azure-pipelines.yml`, `.circleci/`, `bitbucket-pipelines.yml`. Record each workflow's triggers, jobs, and checks.
 - **Branch and PR flow** – default branch, release branches, branch naming, which branches pull requests target and how changes are promoted between branches, CODEOWNERS, and pull request templates. Check available read-only repository settings for required checks and reviews.
 - **Merge safety** – propose protected paths found in the repo, such as auth, payments, personal data, migrations, infrastructure, and CI directories. Check branch protection status through read-only repository settings, and find the default merge method. Mark anything you can't read as unknown.
@@ -30,31 +32,25 @@ Scan the project's code repository from step 1 on its base branch, read-only. Us
 - **Cloud providers and services** – infer from CI deployment settings, infrastructure code, SDKs, and config files. Separate explicit evidence from inferences.
 - **Test commands** – build, lint, unit, integration, and end-to-end commands from package scripts, Makefiles, build files, and CI jobs.
 - **Secrets** – never read or record secret values. Don't open `.env` files, private keys, or credential files, and don't dump CI or cloud secrets. Record only secret names and where they live, such as a CI secret name or a secrets manager entry. Redact any credentials in URLs or other files.
+- **Git** – the git remote, default branch, and local branches. Use the default branch as the proposed base branch unless the docs or branch flow indicate another one.
+- **Tracker hints** – Linear or Jira links and ticket keys in branch names, commits, pull request templates, and docs. Check whether a matching connector exists. Don't infer a tracker from a key alone if it could belong to several trackers.
+- **Activity** – number of contributors from git history, and recent commit volume, for example over the last 90 days. Record counts only. If a tracker is already connected, check the backlog size read-only.
 
-Present what you found, citing the source file for each item, and mark anything missing or conflicting as unknown. Include where Dev QA runs (a pull request preview or local build) and where End User Testing would run after deployment (UAT or staging). Ask the person only about gaps and conflicts, such as which UAT or staging environment and URL End User Testing should use, test accounts and test data, or who approves production deploys. If the project has no deployed environment, such as an offline game, record how builds are tested and delivered instead. Record any remaining unanswered items as open questions. Keep the results until the final confirmation.
+If the workspace is empty or new, ask the person for a short description of what they want to build and who will use it. Infer the project from that description. Use the same fallback if the workspace can't be read.
 
-## 3. Ticket tracker
-Ask: "Which ticket tracker does this project use?"
-- Linear
-- Jira
-- Other (ask which one, and check that a connector exists for it)
-
-Then ask for the team or project key, for example `CAL` in Linear or `ABC` in Jira.
-
-## 4. Lead's board access
-Ask: "What can the Lead do on the board?"
-- **Create and assign** – the Lead proposes a plan, and after approval it creates stories and assigns them.
-- **Read only** – the Lead reads the board and suggests tickets, and the person creates them.
-
-## 5. Core team (always created)
-- **Lead** (`bots/_core/lead.md`) – the only bot the person talks to. Plans, routes, and never writes code.
-- **Dev** (`bots/_core/dev.md`) – implements tickets through cloud agents and opens pull requests with proof.
-- **QA** (`bots/_core/qa.md`) – does Dev QA on pull requests, testing and reviewing work it didn't write, and tries to break it.
-
-For each core bot, show a short summary of its template (purpose, what it owns, what it must not touch) and ask: "Does this look right, or want changes?" Record the person's answer and any changes. Templates are only a starting point; never apply one without the person's agreement.
-
-## 6. Specialty bots (open-ended)
-Ask: "What specialty bots does this project need?" The person may name any role. Suggest roles that fit the project, based on its description:
+## 2. Present one proposal
+Present a single proposal. Open with: "Looks like you're working on <inferred product type and purpose>," followed by the evidence as file names. Then include:
+- **Project basics** – project name, users, repository, and base branch.
+- **Tracker** – your guess: Linear, Jira, or another tracker with a connector, plus the team or project key, for example `ABC`. Mark it unknown if there's no evidence.
+- **Core team** – always included. Use the templates found in step 0:
+  - **Lead** (`bots/_core/lead.md`) – the only bot the person talks to. Plans, routes work, names the required reviewers for each ticket, and never writes code.
+  - **Dev** (`bots/_core/dev.md`) – implements tickets through cloud agents, opens pull requests with proof, and works with reviewers in the review loop until every required review passes.
+  - **QA** (`bots/_core/qa.md`) – does Dev QA on pull requests, testing and reviewing work it didn't write, and tries to break it.
+- **Number of Devs** – suggest a number and explain why. Suggest one for a small or solo codebase. Suggest two when there are clearly separable areas, such as frontend and backend or several modules, or when there's a large backlog. Rarely suggest more than three. Say that more Devs cost more tokens and need more coordination. When suggesting several, name the area each would cover.
+- **Specialty bots** – list each suggested role with a one-line reason, using the template library found in step 0 and the table below.
+- **Lead's board access** – propose **create and assign**: the Lead proposes a plan and, after the person's approval, creates tickets and assigns them. Mention **read only** as the alternative, where the Lead only reads the board and suggests tickets.
+- **Merge policy** – propose auto-merge **off**, so the person approves every merge. Show the proposed protected paths and the branch protection status from step 1, and ask the person to confirm them as part of this proposal. Say that the maintainer can opt in to auto-merge and accept, change, or drop any default in `playbooks/merge-policy.md`.
+- **Environments and pipeline** – summarize the CI provider, environments, cloud services, and test commands found, with source files. Include where Dev QA runs (a pull request preview or local build) and where End User Testing would run after deployment (UAT or staging). List the gaps.
 
 | If the project... | Suggest |
 |---|---|
@@ -67,23 +63,19 @@ Ask: "What specialty bots does this project need?" The person may name any role.
 | Has big features that cut across several systems | [Architect](../../bots/_specialty/architect.md) |
 | Has a large or parallel backlog | [A second Dev](../../bots/_core/dev.md) |
 
-Suggest only the roles that fit. For example, a fintech app needs a Security Auditor, PII and Data Handling, Performance, and Compliance, while a client-side offline game needs none of those.
+Suggest only the roles that fit. For example, a fintech app usually needs a Security Auditor, PII and Data Handling, Performance, and Compliance, while a client-side offline game usually needs none of those. The person may name any role; the list is open-ended.
 
-For each specialty bot, use the template linked in the table or look for another matching template in `bots/_specialty/`. A second or additional Dev uses `bots/_core/dev.md`.
-- If a template exists, show a short summary (purpose, what it owns, what it must not touch) and ask: "Does this look right, or want changes?" Record the answer and any changes; never apply it automatically.
-- If no template exists, draft one line saying what the bot owns and what it must not touch, and ask the person to confirm or change it.
+## 3. Review the proposal
+Ask the person, in the same message as the proposal, to confirm everything or change anything in one go. In that message, also ask only about what couldn't be inferred or conflicts, such as the tracker key, the UAT URL, test accounts, or who approves production deploys. Skip questions about environments or features the project doesn't have. For an offline project, such as an offline game, record how builds are tested and delivered instead. Anything still unanswered goes into the project file as an open question. If the chosen tracker has no connector, ask the person how they want to proceed.
 
-## 7. Merge policy
-Ask: "Allow auto-merge for low-risk changes (bug fixes and small tech debt)?" Say that auto-merge stays off unless the maintainer opts in.
+End the message by offering: "Want to see or tweak any role template?" Don't walk through every template by default.
+- Use the template linked in the table or find another matching template in the `bots/_specialty/` folder found in step 0. Every additional Dev uses `bots/_core/dev.md`.
+- When the person asks to see a template, show a short summary or the full template: purpose, what it owns, what it must not touch, and how it works. Record any changes they want.
+- If a role has no template, show a draft of one line saying what the bot owns and what it must not touch, and ask the person to confirm or change it.
+- If the maintainer opts in to auto-merge, show the defaults from `playbooks/merge-policy.md`: bug fixes and small tech-debt changes, up to about 200 changed lines and 10 files, no new features, dependencies, or public API changes, the default protected areas, required CI checks, Dev QA with evidence, no blocking specialty findings, the Lead as merger, updates to the branch before merging, the repository's merge method, and a daily summary. They can accept, change, or drop any default, including eligible change types (for example, adding docs or dependency patch updates). Auto-merge never happens if CI is failing or the Lead is unsure. The Lead still assigns required reviewers, including QA, and does its pre-merge check. If the maintainer doesn't explicitly opt in, keep auto-merge off.
 
-Show the defaults from `playbooks/merge-policy.md` as a starting point: bug fixes and small tech-debt changes, up to about 200 changed lines and 10 files, no new features, dependencies, or public API changes, the default protected areas, required CI checks, Dev QA with evidence, no blocking specialty findings, the Lead as merger, updates to the branch before merging, and a daily summary. Show the repository's merge method. Also show the protected paths and branch protection status found in step 2.
-
-If the maintainer opts in, ask them to customize these defaults. They can accept, change, or drop any of them, including eligible change types (for example, adding docs or dependency patch updates), size thresholds, protected areas, required checks and reviewers, who merges, and summary cadence. Explain that auto-merge never happens if CI is failing or the Lead is unsure. If they decline or don't choose, record auto-merge as off.
-
-Ask the maintainer to confirm the protected paths and the reported branch protection status. Record every chosen setting explicitly for **Merge policy** in the project file, including any defaults they accepted or dropped. Wait for the final confirmation before writing it.
-
-## 8. Confirm and create
-Read back a summary of the tracker, the key, the Lead's access, the core team, and the specialty bots, including any changes to the templates, and include the environments and pipeline findings, the merge policy, and open questions. After a yes:
-1. Write `projects/<project>.md` from `projects/_template.md`. Fill in **Environments and pipeline** from the discovery step, keeping source files and any open questions. Fill in **Merge policy** with the maintainer's choices, leaving auto-merge off unless they explicitly opted in. Check that it contains no secret values.
-2. Create a `bots/<bot-name>/` folder for each bot. Write `bots/<bot-name>/ROLE.md` from the template plus the agreed changes, or from the agreed scope if there was no template. Replace every placeholder using the project file, and record the template used and the changes in that project file. Leave the original templates unchanged.
+## 4. Confirm and create
+If the person confirmed the proposal, including when they only supplied missing details, use that as the final confirmation. If they made other changes, show a short updated summary and wait for a yes. After a yes:
+1. Write `projects/<project>.md` from `projects/_template.md`. Fill in **Environments and pipeline** from the discovery step, keeping source files and any open questions. Fill in **Merge policy** with the protected paths and branch protection the maintainer confirmed. If the maintainer opted in to auto-merge, also record every merge setting they accepted, changed, or dropped. Leave auto-merge off unless they explicitly opted in. Check that it contains no secret values.
+2. Create a `bots/<bot-name>/` folder for each bot. For additional Devs, add a block for each one to the project file. Write `bots/<bot-name>/ROLE.md` from the template plus the agreed changes, or from the agreed scope if there was no template. Replace every placeholder using the project file, and record the template used and the changes in that project file. Leave the original templates unchanged.
 3. Create the bots and point them at the project file.
