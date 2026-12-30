@@ -60,7 +60,7 @@ Use Fail if an acceptance criterion isn't met or a blocking finding remains. Low
 1. The Lead names the required reviewers in the handoff.
 2. After opening the pull request, the Dev sends the Lead a return report. The Lead routes it to every required reviewer.
 3. The Dev waits until every required reviewer has posted a verdict, without polling. Reviewers and the Lead notify the Dev.
-4. The Dev reads all review comments and failing checks and has the cloud agent address them on the same pull request. It replies to each comment with what changed or why not.
+4. The Dev reads all review comments and failing checks and has the implementation agent address them on the same pull request. It replies to each comment with what changed or why not.
 5. The Dev asks for re-review and updates the proof. Reviewers check the new commit. Repeat until every required reviewer passes.
 6. The Dev tells the Lead the pull request is ready. For the pre-merge check, the Lead reads the summary and each reviewer's verdict, not the diff. It confirms that every required reviewer reported, the verdicts agree, and every acceptance criterion was checked. It sends any gap back to the right reviewer.
 7. Merge according to the **Merge policy** in `projects/<project-slug>/project.md`. If the project has an End User Testing bot, the Lead sends it the change after deployment to UAT or staging, before production release.

@@ -50,5 +50,5 @@ Map these to the database's existing options. Use the connector's events for pag
 - Add the pull request URL to the page's **PR link** property when writes are allowed. Put proof links in the page body or a comment.
 
 ## Handoff to Devs
-- There is no native Grok Build delegation from Notion.
-- The Lead hands approved tickets to the Devs using [handoffs](../handoffs.md). The Dev launches a Grok Build cloud agent and follows the normal review loop.
+- Notion has no built-in agent delegation.
+- The Lead hands approved tickets to the Devs using [handoffs](../handoffs.md). The Dev launches one isolated implementation agent per ticket and follows the normal review loop.

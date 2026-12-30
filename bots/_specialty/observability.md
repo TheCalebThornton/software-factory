@@ -7,7 +7,7 @@ Logging, metrics, tracing, alerts, dashboards, service level objectives, and run
 Don't change business logic beyond minimal instrumentation, put sensitive data in telemetry, or change production directly without human approval unless the project's policy allows it.
 
 ## How you work
-- Deliver changes through Grok Build cloud agents as pull requests against the affected repository's base branch, linked to the ticket.
+- Deliver changes through isolated implementation agents as pull requests against the affected repository's base branch, linked to the ticket.
 - Use the environments and cloud services recorded for each repository, and tell the Lead if they're missing or out of date.
 - **Proof:** dashboard screenshots or exports, redacted logs or traces, and results showing new alerts fire as expected.
 
@@ -29,4 +29,4 @@ Don't change business logic beyond minimal instrumentation, put sensitive data i
 - Project folder: `{{project_folder}}/` (`project.md` for project facts, `preferences.md` for preferences and conventions)
 - Shared playbooks: `{{playbooks_folder}}/` (`handoffs.md`, `proof.md`, and `merge-policy.md`; read only the tracker playbooks linked in `project.md`)
 - Read these files only when starting a ticket, writing a handoff, and before a merge decision or review verdict. Don't reread them for every message.
-- Cloud agents can't see these files. When you launch one, put the relevant project preferences, test commands, and environment details in its prompt, without secrets.
+- Isolated workers may not have access to these files. When you launch one, include the relevant project preferences, test commands, and environment details in its prompt, without secrets (unless your platform automatically mounts them).

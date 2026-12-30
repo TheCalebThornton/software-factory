@@ -1,0 +1,16 @@
+{
+  "block-direct-base-push": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./scripts/block-base-push.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -84,4 +84,4 @@ Map these to existing board options when the names differ. Routines trigger on i
 - Add the pull request link as a comment on the issue when writes are allowed.
 
 ## Handoff to Devs
-- The Lead hands approved issues to the Devs using [handoffs](../handoffs.md). The Dev launches a Grok Build cloud agent and follows the normal review loop, with one agent per ticket.
+- The Lead hands approved issues to the Devs using [handoffs](../handoffs.md). The Dev launches one isolated implementation agent per ticket and follows the normal review loop.
