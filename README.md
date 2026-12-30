@@ -7,7 +7,10 @@ A reusable template for running a team of AI agents that plan, build, test, and 
 1. **Fork this repo** to your own GitHub profile. Your fork is your factory: it holds every project's setup and preferences, with version history, sync across machines, and rollback.
    - GitHub keeps forks of public repos public. For a private factory, create an empty private repo, then run `git clone https://github.com/TheCalebThornton/software-factory.git my-factory && cd my-factory && git remote rename origin upstream && git remote add origin <your-private-repo-url> && git push -u origin main`.
    - Just trying it out? Clone this repo instead. Nothing you set up gets committed here.
-2. **Install the setup skill** from your fork: ask your agent to save `skills/factory-setup/SKILL.md` as a skill, run `npx skills add <you>/<your-fork> --skill factory-setup`, or copy the `skills/factory-setup/` folder into your agent's skills folder.
+2. **Install the setup skill** from your fork:
+   - Ask your agent to save `skills/factory-setup/SKILL.md` as a skill, run `npx skills add <you>/<your-fork> --skill factory-setup`, or copy the `skills/factory-setup/` folder into your agent's skills folder.
+   - **Google Antigravity:** this repo is also a ready-to-use plugin (`plugin.json`, `skills/factory-setup/`, starter `agents/lead.md`, `dev.md`, `qa.md`, and a `hooks.json` guard blocking direct pushes to `main`/`master`). Install it directly without publishing to a marketplace:
+     `agy plugin install https://github.com/<you>/<your-fork>` (or `agy plugin install ./<your-fork>` from a local clone).
 3. **Run `factory-setup`** from your project's workspace. It reads the code, proposes the team, tracker, environments, and merge rules, and asks only about what it couldn't figure out. After you confirm, it creates `projects/<your-project>/` in your fork and the bots.
 4. **Get updates** with `git fetch upstream && git merge upstream/main`. Updates never touch your project folders.
 
