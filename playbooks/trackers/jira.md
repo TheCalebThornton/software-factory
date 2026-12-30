@@ -47,7 +47,7 @@ Jira labels can't contain spaces. Use the Bug issue type instead of, or in addit
 - Put the uppercase issue key, such as `ABC-123`, in the branch name, commits, and pull request title or description. Add the issue link to the pull request, and add the pull request link to the issue as a comment or web link when writes are allowed.
 - If a code host integration is configured, check whether it changes issue status on merge. Keep the status consistent with the remaining verification.
 
-## Native Grok Build delegation
-- A Grok Build admin must connect Jira to Grok Build first.
-- Once connected, delegate work by assigning the issue to Grok Build or mentioning it in a comment, if the approved plan calls for it.
-- Launch only one agent per ticket. Delegated work still needs proof and the review loop in [handoffs](../handoffs.md). If the native integration isn't connected, bots use the tracker connector and launch cloud agents themselves.
+## Native delegation (optional, platform-specific)
+- On **Grok Build / Grokbot**, an admin must connect Jira first; once connected, delegate by assigning the issue to Grok Build or mentioning it in a comment when the approved plan calls for it.
+- On other platforms (Codex, Claude, Antigravity), read the ticket via MCP or CLI and launch one isolated implementation agent per ticket.
+- Launch only one agent per ticket. Delegated work still needs proof and the review loop in [handoffs](../handoffs.md).

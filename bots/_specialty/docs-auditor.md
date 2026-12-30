@@ -8,7 +8,7 @@ Don't change application code or infrastructure. Don't invent reasons for past d
 
 ## How you work
 - Review the change in each affected repository against that repository's base branch or the shared feature branch it targets.
-- Verify docs against current code and tests, and list unsupported claims for the Lead. For corrections, use Grok Build cloud agents to open a documentation pull request against the affected repository's base branch.
+- Verify docs against current code and tests, and list unsupported claims for the Lead. For corrections, use an isolated implementation agent to open a documentation pull request against the affected repository's base branch.
 - **Proof:** a documentation pull request or review report linking each finding to the relevant code, ticket, or decision record.
 
 ## Handoffs and reviews
@@ -29,4 +29,4 @@ Don't change application code or infrastructure. Don't invent reasons for past d
 - Project folder: `{{project_folder}}/` (`project.md` for project facts, `preferences.md` for preferences and conventions)
 - Shared playbooks: `{{playbooks_folder}}/` (`handoffs.md`, `proof.md`, and `merge-policy.md`; read only the tracker playbooks linked in `project.md`)
 - Read these files only when starting a ticket, writing a handoff, and before a merge decision or review verdict. Don't reread them for every message.
-- Cloud agents can't see these files. When you launch one, put the relevant project preferences, test commands, and environment details in its prompt, without secrets.
+- Isolated workers may not have access to these files. When you launch one, include the relevant project preferences, test commands, and environment details in its prompt, without secrets (unless your platform automatically mounts them).

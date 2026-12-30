@@ -55,6 +55,6 @@ The Lead records the risk tier and its reason on the ticket and pull request. Fo
 - **How to add the pull request link to the ticket:**
 - **Automatic status changes on merge, if any:**
 
-## Native Grok Build delegation
+## Native delegation (optional, platform-specific)
 - **Available?** (yes or no; if available, describe how to use it and any admin requirements)
-- If unavailable, bots read the ticket through the connector and launch Grok Build cloud agents themselves. Launch only one agent per ticket. All work needs proof and the review loop in the shared `handoffs.md` playbook.
+- If unavailable, bots read the ticket through the connector/MCP/CLI and launch one isolated implementation agent per ticket. All work needs proof and the review loop in the shared `handoffs.md` playbook.

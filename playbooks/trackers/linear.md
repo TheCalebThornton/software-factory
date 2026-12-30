@@ -45,6 +45,6 @@ Use existing equivalent labels or issue types if the team already has them, and 
 - Put the issue ID in the branch name, commits, and pull request title or description, and add the issue link to the pull request. Add the pull request link to the issue when writes are allowed.
 - Linear can link issues automatically when its code host integration is configured. Check whether that integration changes the issue status on merge, and keep the status consistent with the remaining verification.
 
-## Native Grok Build delegation
-- Linear supports native Grok Build delegation and triage rules. Use them if they're available and the approved plan calls for delegation.
+## Native delegation (optional, platform-specific)
+- On **Grok Build / Grokbot**, Linear supports native delegation and triage rules. Use them if available and the approved plan calls for delegation. On other platforms (Codex, Claude, Antigravity), read the ticket via MCP or CLI and launch one isolated implementation agent per ticket.
 - Launch only one agent per ticket; don't also start the same work another way. Delegated work still needs proof and the review loop in [handoffs](../handoffs.md).
