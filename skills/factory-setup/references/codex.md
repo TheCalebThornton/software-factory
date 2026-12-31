@@ -14,6 +14,9 @@ Codex does not have persistent Grok Build-style bot profiles with static bot IDs
 3. For a role without a template, create a self-contained prompt using the agreed scope plus the shared handoff, core rules, and project files sections.
 
 ## Executing tickets
+
+Use the [Codex dispatch playbook](../../../playbooks/codex-dispatch.md) to keep one Lead chat responsible for collecting worker results, routing reviews and fixes, and reporting progress through the project merge gate. Apply it when rendering the Lead, Dev, and QA prompts, and include the relevant instructions when a worker cannot read the factory home.
+
 - Run **one isolated Codex task (or git worktree) per ticket** for implementation roles (Dev and builder specialties).
 - Isolated cloud tasks may not have access to the local factory home folder. Include the relevant project preferences, test commands, and environment details directly in the task prompt (never secrets).
 - Keep author and reviewer separation by running **QA and specialty reviewers in a separate task** that did not write the code, instructed to review read-only and post a structured verdict.
@@ -22,3 +25,7 @@ Codex does not have persistent Grok Build-style bot profiles with static bot IDs
 - **Trackers:** use `gh` CLI for GitHub Issues, or configure the matching MCP server / connector for Linear, Jira, or Notion.
 - **Triggers:** there are no built-in webhook routines from issue trackers. Trigger Lead intake and daily auto-merge summaries manually, on a schedule, or from CI/GitHub Actions.
 - **Guardrails:** because rules in `AGENTS.md` and role prompts are instruction-level, back up critical rules (no direct pushes to base branches, required checks, protected paths) with repository branch protection, CODEOWNERS, and CI.
+
+## Refresh an existing factory
+
+For an existing project, reload the project files and dispatch playbook in the Lead chat and use [Refresh bot descriptions from templates](../SKILL.md#refresh-bot-descriptions-from-templates) for any affected roles. Continue from the current tracker and PR records.
